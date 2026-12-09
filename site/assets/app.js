@@ -46,7 +46,7 @@ function option(label, value) {
   return new Option(label, value);
 }
 
-function showView() {
+function showView(openFlight) {
   const requested = location.hash.slice(1);
   const view = ['lab', 'sources'].includes(requested) ? requested : 'overview';
   for (const id of ['overview', 'lab', 'sources']) $(id).hidden = id !== view;
@@ -58,6 +58,8 @@ function showView() {
   if (requested === 'catalog') {
     requestAnimationFrame(() => $('catalog').scrollIntoView());
   } else window.scrollTo(0, 0);
+  if (requested === 'flight-graphs') openFlight();
+  else if ($('compare-dialog').open) $('compare-dialog').close();
 }
 
 function fillSummary() {
@@ -527,7 +529,6 @@ function exportTrials() {
 }
 
 function attachEvents() {
-  window.addEventListener('hashchange', showView);
   for (const [id, event] of [['catalog-search', 'input'], ['guidance-filter', 'change']]) {
     $(id).addEventListener(event, () => { page = 0; renderCatalog(); });
   }
@@ -543,12 +544,18 @@ function attachEvents() {
   $('prev-page').addEventListener('click', () => { page -= 1; renderCatalog(); });
   $('next-page').addEventListener('click', () => { page += 1; renderCatalog(); });
   const refreshTelemetry = setupTelemetry(lookup, selected);
-  for (const id of ['open-comparison', 'dock-comparison']) {
-    $(id).addEventListener('click', () => {
-      renderComparison(true);
-      refreshTelemetry();
-    });
+  function openComparison(showFlight = false) {
+    renderComparison(true);
+    refreshTelemetry(showFlight);
   }
+  for (const id of ['open-comparison', 'dock-comparison']) {
+    $(id).addEventListener('click', () => openComparison());
+  }
+  const updateView = () => showView(() => openComparison(true));
+  window.addEventListener('hashchange', updateView);
+  $('compare-dialog').addEventListener('close', () => {
+    if (location.hash === '#flight-graphs') history.replaceState(null, '', '#overview');
+  });
   const radar = animateRadar($('radar-canvas'), $('radar-motion'));
   for (const button of $('radar-modes').querySelectorAll('button')) {
     button.addEventListener('click', () => {
@@ -582,6 +589,7 @@ function attachEvents() {
   });
   const observer = new ResizeObserver(graph);
   observer.observe($('overview-chart'));
+  return updateView;
 }
 
 async function start() {
@@ -612,9 +620,9 @@ async function start() {
   renderTabs();
   renderCatalog();
   renderSelection();
-  attachEvents();
+  const updateView = attachEvents();
   $('load-status').hidden = true;
-  showView();
+  updateView();
 }
 
 start().catch(error => {

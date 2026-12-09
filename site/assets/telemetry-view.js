@@ -136,7 +136,8 @@ export function setupTelemetry(lookup, selected) {
   new ResizeObserver(() => {
     if (!panel.hidden) renderPoint();
   }).observe(chart);
-  return () => {
-    if (!panel.hidden) renderDataset();
+  return (showFlight = false) => {
+    if (showFlight) selectView(true);
+    else if (!panel.hidden) renderDataset();
   };
 }
