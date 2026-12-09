@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "name": "Your replay setup",
+      "conditions": {
+        "launchAltitudeM": null,
+        "launchSpeedMps": null,
+        "targetAltitudeM": null,
+        "targetSpeedMps": null,
+        "separationM": null
+      },
+      "traces": [
+        {
+          "variant": "replace-with-catalog-id",
+          "samples": [
+            {
+              "timeS": null,
+              "distanceM": null,
+              "altitudeM": null,
+              "speedMps": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

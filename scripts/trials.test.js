@@ -114,3 +114,38 @@ test('compares identical scenarios conservatively across the whole selection', a
   assert.equal(result(row(4, 5), row(3, 5)).state, 'uncertain');
   assert.equal(result(row(4, 5), row(8, 10), row(1, 5)).state, 'tied');
 });
+
+test('reads shared replay conditions and interpolates recorded SI measurements', async () => {
+  const { readTelemetry, telemetryAt } = await import('../site/assets/telemetry.js');
+  const raw = {
+    version: 1,
+    scenarios: [{
+      name: 'Test replay',
+      conditions: {
+        launchAltitudeM: -10, launchSpeedMps: 0, targetAltitudeM: 0,
+        targetSpeedMps: 0, separationM: 50,
+      },
+      traces: [{
+        variant: 'test',
+        samples: [
+          { timeS: 0, distanceM: 0, altitudeM: -10, speedMps: 0, targetRangeM: 50 },
+          { timeS: 2, distanceM: 20, altitudeM: 10, speedMps: 20 },
+        ],
+      }],
+    }],
+  };
+  const ids = new Set(['test']);
+  const [scenario] = readTelemetry(raw, ids);
+  const points = scenario.traces[0].samples;
+  assert.equal(scenario.conditions.launchAltitudeM, -10);
+  assert.deepEqual(telemetryAt(points, 1), { timeS: 1, distanceM: 10, altitudeM: 0, speedMps: 10 });
+  assert.equal(telemetryAt(points, 0).targetRangeM, 50);
+  assert.equal(telemetryAt(points, -1), null);
+  assert.equal(telemetryAt(points, 3), null);
+  assert.throws(() => readTelemetry(raw, new Set()), /catalog ID/);
+  const duplicate = structuredClone(raw);
+  duplicate.scenarios[0].traces.push(duplicate.scenarios[0].traces[0]);
+  assert.throws(() => readTelemetry(duplicate, ids), /distinct catalog ID/);
+  raw.scenarios[0].traces[0].samples[1].timeS = 0;
+  assert.throws(() => readTelemetry(raw, ids), /strictly increasing/);
+});

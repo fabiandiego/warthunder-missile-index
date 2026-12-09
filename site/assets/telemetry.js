@@ -1,0 +1,79 @@
+export const conditionFields = [
+  ['launchAltitudeM', 'Launcher altitude', 'm'],
+  ['launchSpeedMps', 'Launcher speed', 'm/s'],
+  ['targetAltitudeM', 'Target altitude', 'm'],
+  ['targetSpeedMps', 'Target speed', 'm/s'],
+  ['separationM', 'Initial separation', 'm'],
+];
+
+const sampleFields = ['timeS', 'distanceM', 'altitudeM', 'speedMps'];
+const finite = value => typeof value === 'number' && Number.isFinite(value);
+
+/** Validate replay traces in SI units. Distance is horizontal downrange from launch, and altitude uses the game's display datum. */
+export function readTelemetry(data, knownVariants) {
+  if (data?.version !== 1 || !Array.isArray(data.scenarios) || !data.scenarios.length) {
+    throw new Error('Expected a version 1 file with at least one scenario.');
+  }
+  return data.scenarios.map((scenario, index) => {
+    const fail = message => { throw new Error(`Scenario ${index + 1}. ${message}`); };
+    if (typeof scenario?.name !== 'string' || !scenario.name.trim() || scenario.name.length > 100) {
+      fail('Use a name between 1 and 100 characters.');
+    }
+    const conditions = {};
+    for (const [field, label] of conditionFields) {
+      const value = scenario.conditions?.[field];
+      if (!finite(value) || (!field.includes('Altitude') && value < 0)) fail(`${label} is invalid.`);
+      conditions[field] = value;
+    }
+    if (!Array.isArray(scenario.traces) || !scenario.traces.length) fail('Add at least one variant trace.');
+    const seen = new Set();
+    const traces = scenario.traces.map(trace => {
+      if (!knownVariants.has(trace?.variant) || seen.has(trace.variant)) {
+        fail('Use a distinct catalog ID for each variant trace.');
+      }
+      seen.add(trace.variant);
+      if (!Array.isArray(trace.samples) || trace.samples.length < 2) {
+        fail('Each trace needs at least two samples.');
+      }
+      let previousTime = -1;
+      const samples = trace.samples.map(sample => {
+        if (sampleFields.some(field => !finite(sample?.[field])) ||
+            sample.timeS < 0 || sample.timeS <= previousTime || sample.distanceM < 0 || sample.speedMps < 0) {
+          fail('Use finite SI values and strictly increasing, non-negative times.');
+        }
+        previousTime = sample.timeS;
+        const point = Object.fromEntries(sampleFields.map(field => [field, sample[field]]));
+        if (sample.targetRangeM !== undefined) {
+          if (!finite(sample.targetRangeM) || sample.targetRangeM < 0) fail('Target range must be non-negative.');
+          point.targetRangeM = sample.targetRangeM;
+        }
+        return point;
+      });
+      return { variant: trace.variant, samples };
+    });
+    return { name: scenario.name.trim(), conditions, traces };
+  });
+}
+
+/** Read the replay at a time in seconds, interpolating only between recorded samples. All outputs use SI units. */
+export function telemetryAt(samples, timeS) {
+  if (!Number.isFinite(timeS) || timeS < samples[0].timeS || timeS > samples.at(-1).timeS) return null;
+  let left = 0;
+  let right = samples.length - 1;
+  while (left < right) {
+    const middle = Math.floor((left + right) / 2);
+    if (samples[middle].timeS < timeS) left = middle + 1;
+    else right = middle;
+  }
+  const after = samples[left];
+  if (after.timeS === timeS) return after;
+  const before = samples[left - 1];
+  const fraction = (timeS - before.timeS) / (after.timeS - before.timeS);
+  const point = { timeS };
+  for (const field of ['distanceM', 'altitudeM', 'speedMps', 'targetRangeM']) {
+    if (finite(before[field]) && finite(after[field])) {
+      point[field] = before[field] * (1 - fraction) + after[field] * fraction;
+    }
+  }
+  return point;
+}

@@ -145,6 +145,41 @@
 
   <footer class="footer"><div><a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">⌖</span> Missile<span>Index</span></a><span>Independent War Thunder fan project</span></div><a href="#sources">Data &amp; methodology ↗</a></footer>
   <div class="compare-dock" id="compare-dock" hidden><div id="selected-variants"></div><button class="button primary" id="dock-comparison" type="button">Compare variants <span aria-hidden="true">↗</span></button></div>
-  <dialog id="compare-dialog" aria-labelledby="compare-title"><div class="dialog-body"><div class="section-head"><div><div class="eyebrow">SIDE-BY-SIDE</div><h2 id="compare-title">Compare variants</h2></div><form method="dialog"><button class="dialog-close" aria-label="Close comparison">×</button></form></div><div id="compare-content"></div></div></dialog>
+  <dialog id="compare-dialog" aria-labelledby="compare-title"><div class="dialog-body"><div class="section-head"><div><div class="eyebrow">SIDE-BY-SIDE</div><h2 id="compare-title">Compare variants</h2></div><form method="dialog"><button class="dialog-close" aria-label="Close comparison">×</button></form></div><div class="segmented comparison-modes" role="group" aria-label="Comparison view">
+    <button type="button" id="compare-outcomes" aria-pressed="false" aria-controls="compare-content">Trial outcomes</button>
+    <button type="button" id="compare-flight" aria-pressed="true" aria-controls="telemetry-panel">Flight graphs</button>
+  </div>
+  <div id="compare-content" hidden></div>
+  <section id="telemetry-panel" aria-label="Flight graph comparison">
+    <div class="telemetry-toolbar">
+      <label class="button secondary file-button">Import replay JSON<input id="telemetry-file" type="file" accept=".json,application/json"></label>
+      <button type="button" id="telemetry-demo" class="button secondary">Show demo</button>
+      <a class="muted" href="./data/telemetry-template.json" download>JSON template</a>
+      <a class="muted" href="https://warthunder.com/en/news/10061-development-comparison-of-missile-parameters-improved-tracking-on-the-minimap-en">War Thunder reference ↗</a>
+    </div>
+    <p id="telemetry-status" class="muted" role="status"></p>
+    <div class="telemetry-layout">
+      <aside class="telemetry-conditions">
+        <label>Shared replay conditions<select id="telemetry-setup"></select></label>
+        <dl id="telemetry-conditions"></dl>
+        <p class="muted">Import traces recorded on the same game patch with the same launch conditions. The graph follows the recorded samples.</p>
+      </aside>
+      <div class="telemetry-plot">
+        <label>Graph<select id="telemetry-view">
+          <option value="trajectory">Trajectory</option>
+          <option value="distance">Distance over time</option>
+          <option value="speed">Speed over time</option>
+        </select></label>
+        <p id="telemetry-axes" class="muted"></p>
+        <canvas id="telemetry-chart" role="img" aria-labelledby="telemetry-axes"></canvas>
+        <label class="telemetry-scrubber">Replay time <output id="telemetry-time" for="telemetry-playhead"></output>
+          <input id="telemetry-playhead" type="range" min="0" max="0" step="any">
+        </label>
+        <div class="telemetry-table">
+          <table><thead><tr><th scope="col">Trace</th><th scope="col">Downrange</th><th scope="col">Altitude</th><th scope="col">Speed</th><th scope="col">Target range</th></tr></thead><tbody id="telemetry-readout"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section></div></dialog>
 </body>
 </html>

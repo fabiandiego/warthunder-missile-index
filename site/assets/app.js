@@ -1,5 +1,6 @@
 import { comparisonResult, bestBands, bestObserved, contextKey, hudSpeedSummary, matchedConditions, minimumTrials, outcomes, sampleTrials, summarize, validateTrials, variables } from './trials.js';
 import { animateRadar, drawChart, drawSilhouette, seriesColors } from './graphics.js';
+import { setupTelemetry } from './telemetry-view.js';
 
 const $ = id => document.getElementById(id);
 const pageSize = 10;
@@ -541,7 +542,13 @@ function attachEvents() {
   });
   $('prev-page').addEventListener('click', () => { page -= 1; renderCatalog(); });
   $('next-page').addEventListener('click', () => { page += 1; renderCatalog(); });
-  for (const id of ['open-comparison', 'dock-comparison']) $(id).addEventListener('click', () => renderComparison(true));
+  const refreshTelemetry = setupTelemetry(lookup, selected);
+  for (const id of ['open-comparison', 'dock-comparison']) {
+    $(id).addEventListener('click', () => {
+      renderComparison(true);
+      refreshTelemetry();
+    });
+  }
   const radar = animateRadar($('radar-canvas'), $('radar-motion'));
   for (const button of $('radar-modes').querySelectorAll('button')) {
     button.addEventListener('click', () => {

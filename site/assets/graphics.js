@@ -216,3 +216,59 @@ export function drawSilhouette(canvas) {
   ctx.fill();
   ctx.stroke();
 }
+
+/** Plot replay measurements on the selected pair of axes, with no flight model. */
+export function drawTelemetry(canvas, traces, axes, timeS, atTime) {
+  const target = surface(canvas);
+  if (!target || !traces.length) return;
+  const { ctx, width, height } = target;
+  const [xField, yField] = axes;
+  const x = [0, 0];
+  const y = [Infinity, -Infinity];
+  for (const { samples } of traces) {
+    for (const point of samples) {
+      x[1] = Math.max(x[1], point[xField]);
+      y[0] = Math.min(y[0], point[yField]);
+      y[1] = Math.max(y[1], point[yField]);
+    }
+  }
+  const padding = Math.max((y[1] - y[0]) * .08, 1);
+  y[0] -= padding;
+  y[1] += padding;
+  const left = 48;
+  const right = width - 18;
+  const top = 14;
+  const bottom = height - 23;
+  const px = value => left + value / Math.max(x[1], 1) * (right - left);
+  const py = value => bottom - (value - y[0]) / (y[1] - y[0]) * (bottom - top);
+  const label = value => Number(value.toPrecision(3)).toString();
+  for (const fraction of [0, .25, .5, .75, 1]) {
+    const vertical = top + (bottom - top) * fraction;
+    const horizontal = left + (right - left) * fraction;
+    segment(ctx, left, vertical, right, vertical, '#304536');
+    segment(ctx, horizontal, top, horizontal, bottom, '#304536');
+    ctx.fillStyle = '#b3c5b7';
+    ctx.textAlign = 'right';
+    ctx.fillText(label(y[1] - fraction * (y[1] - y[0])), left - 5, vertical + 3);
+    ctx.textAlign = 'center';
+    ctx.fillText(label(x[1] * fraction), horizontal, bottom + 16);
+  }
+  if (xField === 'timeS') segment(ctx, px(timeS), top, px(timeS), bottom, '#91a393');
+  for (const { samples, color } of traces) {
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (const [index, point] of samples.entries()) {
+      if (index === 0) ctx.moveTo(px(point[xField]), py(point[yField]));
+      else ctx.lineTo(px(point[xField]), py(point[yField]));
+    }
+    ctx.stroke();
+    const point = atTime(samples, timeS);
+    if (point) {
+      ctx.beginPath();
+      ctx.arc(px(point[xField]), py(point[yField]), 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+}
