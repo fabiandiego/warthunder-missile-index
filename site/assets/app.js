@@ -46,20 +46,29 @@ function option(label, value) {
   return new Option(label, value);
 }
 
-function showView(openFlight) {
+function showView(refreshTelemetry) {
   const requested = location.hash.slice(1);
-  const view = ['lab', 'sources'].includes(requested) ? requested : 'overview';
-  for (const id of ['overview', 'lab', 'sources']) $(id).hidden = id !== view;
-  for (const anchor of document.querySelectorAll('nav a')) {
-    if (anchor.hash === `#${view}`) anchor.setAttribute('aria-current', 'page');
+  const isComparison = ['flight-graphs', 'trial-comparison'].includes(requested);
+  const showFlight = requested === 'flight-graphs';
+  const view = isComparison ? 'comparison' : ['lab', 'sources'].includes(requested) ? requested : 'overview';
+  for (const id of ['overview', 'comparison', 'lab', 'sources']) $(id).hidden = id !== view;
+  for (const anchor of document.querySelectorAll('.topbar nav a')) {
+    if (anchor.hash === (isComparison ? '#flight-graphs' : `#${view}`)) anchor.setAttribute('aria-current', 'page');
     else anchor.removeAttribute('aria-current');
   }
+  $('telemetry-panel').hidden = !showFlight;
+  $('compare-content').hidden = requested !== 'trial-comparison';
+  for (const [id, active] of [['compare-flight', showFlight], ['compare-outcomes', requested === 'trial-comparison']]) {
+    if (active) $(id).setAttribute('aria-current', 'page');
+    else $(id).removeAttribute('aria-current');
+  }
+  refreshTelemetry(showFlight);
+  if (requested === 'trial-comparison') renderComparison();
+  if (isComparison) $('compare-title').focus({ preventScroll: true });
   if (view === 'lab') renderLab();
   if (requested === 'catalog') {
     requestAnimationFrame(() => $('catalog').scrollIntoView());
   } else window.scrollTo(0, 0);
-  if (requested === 'flight-graphs') openFlight();
-  else if ($('compare-dialog').open) $('compare-dialog').close();
 }
 
 function fillSummary() {
@@ -349,7 +358,7 @@ function renderLab(setupKey) {
   results.append(scroll);
 }
 
-function renderComparison(open = false, sample = false) {
+function renderComparison(sample = false) {
   const container = $('compare-content');
   const ids = sample ? sampleIds : [...selected];
   const data = (sample ? demo : imported).filter(trial => ids.includes(trial.missile));
@@ -385,7 +394,7 @@ function renderComparison(open = false, sample = false) {
       element('h3', title), element('p', reason, 'muted'));
     if (!data.length && !sample) {
       const example = element('button', 'Explore a sample comparison', 'button secondary compact');
-      example.onclick = () => renderComparison(false, true);
+      example.onclick = () => renderComparison(true);
       verdict.append(example);
     } else if (sample) {
       const back = element('button', 'Back to my variants', 'text-button compact');
@@ -440,7 +449,6 @@ function renderComparison(open = false, sample = false) {
   }
   container.append(grid);
   updateScenarios();
-  if (open && !$('compare-dialog').open) $('compare-dialog').showModal();
 }
 
 function loadSavedTrials() {
@@ -544,18 +552,11 @@ function attachEvents() {
   $('prev-page').addEventListener('click', () => { page -= 1; renderCatalog(); });
   $('next-page').addEventListener('click', () => { page += 1; renderCatalog(); });
   const refreshTelemetry = setupTelemetry(lookup, selected);
-  function openComparison(showFlight = false) {
-    renderComparison(true);
-    refreshTelemetry(showFlight);
-  }
   for (const id of ['open-comparison', 'dock-comparison']) {
-    $(id).addEventListener('click', () => openComparison());
+    $(id).addEventListener('click', () => { location.hash = 'flight-graphs'; });
   }
-  const updateView = () => showView(() => openComparison(true));
+  const updateView = () => showView(refreshTelemetry);
   window.addEventListener('hashchange', updateView);
-  $('compare-dialog').addEventListener('close', () => {
-    if (location.hash === '#flight-graphs') history.replaceState(null, '', '#overview');
-  });
   const radar = animateRadar($('radar-canvas'), $('radar-motion'));
   for (const button of $('radar-modes').querySelectorAll('button')) {
     button.addEventListener('click', () => {

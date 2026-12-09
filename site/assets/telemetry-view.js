@@ -5,6 +5,7 @@ const axesFor = {
   trajectory: [['distanceM', 'altitudeM'], 'Downrange (m) · Altitude (m)'],
   distance: [['timeS', 'distanceM'], 'Time (s) · Downrange (m)'],
   speed: [['timeS', 'speedMps'], 'Time (s) · Speed (m/s)'],
+  range: [['timeS', 'targetRangeM'], 'Time (s) · Target range (m)'],
 };
 
 const demo = [{
@@ -43,31 +44,91 @@ export function setupTelemetry(lookup, selected) {
   const playhead = $('telemetry-playhead');
   const status = $('telemetry-status');
   const switchDataset = $('telemetry-demo');
+  const playButton = $('telemetry-play');
+  const legend = $('telemetry-legend');
+  const graphButtons = panel.querySelectorAll('[data-telemetry-view]');
+  const colors = [...seriesColors, '#f2c079'];
+  const visible = new Set();
   let imported = [];
   let showingDemo = true;
   let traces = [];
+  let selectedIds = '';
+  let view = 'trajectory';
+  let xToTime = null;
+  let frame = 0;
+
+  $('telemetry-condition-details').open = window.matchMedia('(min-width: 760px)').matches;
+
+  function pause() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    playButton.textContent = 'Play';
+  }
 
   function renderPoint() {
     const time = playhead.valueAsNumber;
-    const [axes, caption] = axesFor[$('telemetry-view').value];
-    $('telemetry-axes').textContent = caption;
+    const [axes, caption] = axesFor[view];
+    const visibleTraces = traces.filter(trace => visible.has(trace.variant));
+    $('telemetry-axes').textContent = axes[0] === 'timeS' ? `${caption} · Click the plot to seek` : caption;
     $('telemetry-time').textContent = measurement(time, 's');
+    playhead.setAttribute('aria-valuetext', measurement(time, 's'));
     const readout = $('telemetry-readout');
     readout.replaceChildren();
-    for (const trace of traces) {
+    for (const trace of visibleTraces) {
       const current = telemetryAt(trace.samples, time);
       const row = readout.insertRow();
-      const name = row.insertCell();
-      name.textContent = lookup.get(trace.variant)?.name ?? trace.variant;
+      const name = document.createElement('th');
+      name.scope = 'row';
+      name.textContent = trace.name;
       name.style.color = trace.color;
+      row.append(name);
       for (const [field, units] of [
         ['distanceM', 'm'], ['altitudeM', 'm'], ['speedMps', 'm/s'], ['targetRangeM', 'm'],
       ]) row.insertCell().textContent = measurement(current?.[field], units);
     }
-    drawTelemetry(chart, traces, axes, time, telemetryAt);
+    const empty = $('telemetry-empty');
+    const hasData = visibleTraces.some(trace => trace.samples.some(point => Number.isFinite(point[axes[1]])));
+    empty.hidden = hasData;
+    chart.hidden = !hasData;
+    chart.classList.toggle('can-seek', hasData && axes[0] === 'timeS');
+    if (!hasData) {
+      empty.textContent = 'The visible traces have no recorded target-range samples.';
+      xToTime = null;
+      return;
+    }
+    xToTime = drawTelemetry(chart, visibleTraces, axes, time, telemetryAt, Number(playhead.max));
+  }
+
+  function updateLegend() {
+    for (const button of legend.querySelectorAll('button')) {
+      const active = visible.has(button.dataset.variant);
+      button.setAttribute('aria-pressed', active);
+      button.setAttribute('aria-disabled', active && visible.size === 1);
+    }
+  }
+
+  function makeLegend() {
+    legend.replaceChildren();
+    for (const trace of traces) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.variant = trace.variant;
+      button.style.setProperty('--trace-color', trace.color);
+      button.textContent = trace.name;
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        if (visible.has(trace.variant)) visible.delete(trace.variant);
+        else visible.add(trace.variant);
+        updateLegend();
+        renderPoint();
+      });
+      legend.append(button);
+    }
+    updateLegend();
   }
 
   function renderScenario() {
+    pause();
     const scenario = (showingDemo ? demo : imported)[Number(controls.value)];
     const list = $('telemetry-conditions');
     list.replaceChildren();
@@ -78,42 +139,77 @@ export function setupTelemetry(lookup, selected) {
       value.textContent = measurement(scenario.conditions[key], units);
       list.append(term, value);
     }
-    traces = scenario.traces.filter(trace => showingDemo || selected.has(trace.variant))
-      .map((trace, index) => ({ ...trace, color: [...seriesColors, '#f2c079'][index] }));
+    const matching = scenario.traces.filter(trace => selected.has(trace.variant));
+    const included = showingDemo || !matching.length ? scenario.traces.slice(0, 3) : matching;
+    traces = included.map((trace, index) => ({
+      ...trace, color: colors[index], name: lookup.get(trace.variant)?.name ?? trace.variant,
+    }));
+    visible.clear();
+    for (const trace of traces) visible.add(trace.variant);
+    makeLegend();
+    const traceCount = `${traces.length} of ${scenario.traces.length} ${scenario.traces.length === 1 ? 'trace' : 'traces'}`;
     status.textContent = showingDemo
-      ? 'Illustrative curves · Explore the plots and scrubber with two fictional traces.'
-      : traces.length ? `Recorded game telemetry · ${traces.length} selected ${traces.length === 1 ? 'trace' : 'traces'} in this replay.`
-        : 'No selected variants in this replay. Choose variants in the library that appear in the imported file.';
-    playhead.min = traces.length ? Math.min(...traces.map(trace => trace.samples[0].timeS)) : 0;
-    playhead.max = Math.max(0, ...traces.map(trace => trace.samples.at(-1).timeS));
+      ? 'Illustrative game demo · Synthetic traces'
+      : `Recorded game telemetry · Showing ${traceCount}`;
+    playhead.min = Math.min(...traces.map(trace => trace.samples[0].timeS));
+    playhead.max = Math.max(...traces.map(trace => trace.samples.at(-1).timeS));
     playhead.value = playhead.min;
-    playhead.disabled = !traces.length;
     renderPoint();
   }
 
   function renderDataset() {
     const scenarios = showingDemo ? demo : imported;
-    const previous = controls.value;
     controls.replaceChildren(...scenarios.map((scenario, index) => new Option(scenario.name, index)));
-    if (previous && scenarios[Number(previous)]) controls.value = previous;
-    switchDataset.textContent = showingDemo && imported.length ? 'Show imported traces' : 'Show demo';
-    switchDataset.disabled = showingDemo && !imported.length;
+    switchDataset.textContent = showingDemo ? 'Show imported traces' : 'Show demo';
+    switchDataset.hidden = !imported.length;
     renderScenario();
   }
 
-  function selectView(showingFlight) {
-    panel.hidden = !showingFlight;
-    $('compare-content').hidden = showingFlight;
-    $('compare-flight').setAttribute('aria-pressed', showingFlight);
-    $('compare-outcomes').setAttribute('aria-pressed', !showingFlight);
-    if (showingFlight) renderDataset();
+  function play() {
+    if (frame) {
+      pause();
+      return;
+    }
+    const end = Number(playhead.max);
+    if (playhead.valueAsNumber >= end) playhead.value = playhead.min;
+    const initial = playhead.valueAsNumber;
+    let start;
+    let last = -Infinity;
+    playButton.textContent = 'Pause';
+    function advance(now) {
+      start ??= now;
+      const next = Math.min(end, initial + (now - start) / 1000);
+      if (now - last >= 64 || next === end) {
+        playhead.value = next;
+        renderPoint();
+        last = now;
+      }
+      if (next === end) pause();
+      else frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
   }
 
-  $('compare-flight').addEventListener('click', () => selectView(true));
-  $('compare-outcomes').addEventListener('click', () => selectView(false));
+  graphButtons.forEach(button => button.addEventListener('click', () => {
+    view = button.dataset.telemetryView;
+    for (const control of graphButtons) control.setAttribute('aria-pressed', control === button);
+    renderPoint();
+  }));
   controls.addEventListener('change', renderScenario);
-  $('telemetry-view').addEventListener('change', renderPoint);
-  playhead.addEventListener('input', renderPoint);
+  playButton.addEventListener('click', play);
+  playhead.addEventListener('input', () => {
+    pause();
+    renderPoint();
+  });
+  chart.addEventListener('click', event => {
+    if (!xToTime) return;
+    pause();
+    playhead.value = xToTime(event.clientX - chart.getBoundingClientRect().left);
+    renderPoint();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pause();
+  });
   switchDataset.addEventListener('click', () => {
     showingDemo = !showingDemo;
     renderDataset();
@@ -134,10 +230,16 @@ export function setupTelemetry(lookup, selected) {
     }
   });
   new ResizeObserver(() => {
-    if (!panel.hidden) renderPoint();
+    if (!panel.hidden && traces.length) renderPoint();
   }).observe(chart);
-  return (showFlight = false) => {
-    if (showFlight) selectView(true);
-    else if (!panel.hidden) renderDataset();
+  return active => {
+    if (!active) {
+      pause();
+      return;
+    }
+    const selection = [...selected].join(',');
+    if (!traces.length || (!showingDemo && selectedIds !== selection)) renderDataset();
+    else renderPoint();
+    selectedIds = selection;
   };
 }

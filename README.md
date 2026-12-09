@@ -62,8 +62,10 @@ War Thunder is a trademark of Gaijin Entertainment.
 
 ## Replay flight graphs
 
-Select up to three catalog variants, open **Compare**, and choose **Flight graphs**. The built-in demo uses fictional traces. Import a JSON file using the downloadable template for recorded War Thunder telemetry. Imported replay traces stay in the current page session.
+This dashboard is intended exclusively for the War Thunder video game and uses game catalog data and in-game replay observations for gameplay analysis. Open **Flight analysis** to see the fictional demo, or select up to three catalog variants and open **Compare**. Import recorded War Thunder telemetry with the JSON template. Imported traces stay in the current page session.
 
 Each scenario contains the shared launcher and target altitude and speed, plus initial separation. Record all its traces under the same game conditions and patch. Use one trace per variant and enter its catalog ID. Each trace needs at least two samples with increasing elapsed time in seconds. Use metres for horizontal downrange distance and in-game altitude, and metres per second for speed. Include `targetRangeM` on samples where the game replay supplies that measurement. The scrubber interpolates between samples and displays a dash outside each trace's recorded time span.
 
-The graph and controls draw on [War Thunder's missile comparison development article](https://warthunder.com/en/news/10061-development-comparison-of-missile-parameters-improved-tracking-on-the-minimap-en).
+Use the legend to isolate traces. The Play button and scrubber keep the cursor and readout synchronized. You can also seek by clicking a time-based graph. The target range view shows gaps when a replay omits that measurement.
+
+References for the interface include [War Thunder's missile comparison development article](https://warthunder.com/en/news/10061-development-comparison-of-missile-parameters-improved-tracking-on-the-minimap-en), [WarThunder Plotter Plus](https://github.com/EvergardenRoxy/WarThunder-Plotter-Plus), and [WTRTI](https://github.com/MeSoftHorny/WTRTI).

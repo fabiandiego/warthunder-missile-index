@@ -218,7 +218,7 @@ export function drawSilhouette(canvas) {
 }
 
 /** Plot replay measurements on the selected pair of axes, with no flight model. */
-export function drawTelemetry(canvas, traces, axes, timeS, atTime) {
+export function drawTelemetry(canvas, traces, axes, timeS, atTime, endTimeS) {
   const target = surface(canvas);
   if (!target || !traces.length) return;
   const { ctx, width, height } = target;
@@ -228,18 +228,22 @@ export function drawTelemetry(canvas, traces, axes, timeS, atTime) {
   for (const { samples } of traces) {
     for (const point of samples) {
       x[1] = Math.max(x[1], point[xField]);
-      y[0] = Math.min(y[0], point[yField]);
-      y[1] = Math.max(y[1], point[yField]);
+      if (Number.isFinite(point[yField])) {
+        y[0] = Math.min(y[0], point[yField]);
+        y[1] = Math.max(y[1], point[yField]);
+      }
     }
   }
   const padding = Math.max((y[1] - y[0]) * .08, 1);
   y[0] -= padding;
+  if (yField !== 'altitudeM') y[0] = Math.max(0, y[0]);
   y[1] += padding;
   const left = 48;
   const right = width - 18;
   const top = 14;
   const bottom = height - 23;
-  const px = value => left + value / Math.max(x[1], 1) * (right - left);
+  const maxX = xField === 'timeS' ? endTimeS : Math.max(x[1], 1);
+  const px = value => left + value / maxX * (right - left);
   const py = value => bottom - (value - y[0]) / (y[1] - y[0]) * (bottom - top);
   const label = value => Number(value.toPrecision(3)).toString();
   for (const fraction of [0, .25, .5, .75, 1]) {
@@ -251,7 +255,7 @@ export function drawTelemetry(canvas, traces, axes, timeS, atTime) {
     ctx.textAlign = 'right';
     ctx.fillText(label(y[1] - fraction * (y[1] - y[0])), left - 5, vertical + 3);
     ctx.textAlign = 'center';
-    ctx.fillText(label(x[1] * fraction), horizontal, bottom + 16);
+    ctx.fillText(label(maxX * fraction), horizontal, bottom + 16);
   }
   if (xField === 'timeS') segment(ctx, px(timeS), top, px(timeS), bottom, '#91a393');
   for (const { samples, color } of traces) {
@@ -259,16 +263,30 @@ export function drawTelemetry(canvas, traces, axes, timeS, atTime) {
     ctx.fillStyle = color;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    for (const [index, point] of samples.entries()) {
-      if (index === 0) ctx.moveTo(px(point[xField]), py(point[yField]));
+    let connected = false;
+    for (const point of samples) {
+      if (!Number.isFinite(point[yField])) {
+        connected = false;
+        continue;
+      }
+      if (!connected) ctx.moveTo(px(point[xField]), py(point[yField]));
       else ctx.lineTo(px(point[xField]), py(point[yField]));
+      connected = true;
     }
     ctx.stroke();
+    if (yField === 'targetRangeM') {
+      for (const [index, point] of samples.entries()) {
+        if (Number.isFinite(point[yField]) && !Number.isFinite(samples[index - 1]?.[yField]) && !Number.isFinite(samples[index + 1]?.[yField])) {
+          ctx.fillRect(px(point[xField]) - 2, py(point[yField]) - 2, 4, 4);
+        }
+      }
+    }
     const point = atTime(samples, timeS);
-    if (point) {
+    if (Number.isFinite(point?.[yField])) {
       ctx.beginPath();
       ctx.arc(px(point[xField]), py(point[yField]), 4, 0, Math.PI * 2);
       ctx.fill();
     }
   }
+  return xField === 'timeS' ? offset => (offset - left) / (right - left) * maxX : null;
 }
