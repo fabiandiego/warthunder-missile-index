@@ -102,3 +102,15 @@ test('retains old logs and validates optional HUD readings and outcome detail', 
     assert.throws(() => validateTrials({ schema: 1, trials: [{ ...example, ...bad }] }, known));
   }
 });
+
+test('compares identical scenarios conservatively across the whole selection', async () => {
+  const { comparisonResult } = await import('../site/assets/trials.js');
+  const row = (hits, total) => ({ total, ...wilson(hits, total) });
+  const result = (...rows) => comparisonResult(rows.map((_, i) => i), new Map(rows.entries()));
+  assert.equal(result(row(4, 5)).state, 'single');
+  assert.equal(result(row(10, 10), undefined).state, 'missing');
+  assert.equal(result(row(10, 10), row(2, 4)).state, 'missing');
+  assert.deepEqual(result(row(50, 50), row(0, 50)), { state: 'leading', leaders: [0] });
+  assert.equal(result(row(4, 5), row(3, 5)).state, 'uncertain');
+  assert.equal(result(row(4, 5), row(8, 10), row(1, 5)).state, 'tied');
+});

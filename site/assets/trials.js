@@ -147,3 +147,17 @@ export function sampleTrials(patch, ids) {
     ];
   });
 }
+
+/** Compare observed game hit proportions within one identical recorded scenario. */
+export function comparisonResult(ids, rows) {
+  if (ids.length < 2) return { state: 'single', leaders: [] };
+  if (ids.some(id => (rows.get(id)?.total ?? 0) < minimumTrials)) {
+    return { state: 'missing', leaders: [] };
+  }
+  const highest = Math.max(...ids.map(id => rows.get(id).fraction));
+  const leaders = ids.filter(id => rows.get(id).fraction === highest);
+  if (leaders.length > 1) return { state: 'tied', leaders };
+  const lower = rows.get(leaders[0]).lower;
+  const clear = ids.every(id => id === leaders[0] || rows.get(id).upper < lower);
+  return { state: clear ? 'leading' : 'uncertain', leaders };
+}

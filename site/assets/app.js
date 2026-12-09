@@ -1,4 +1,4 @@
-import { bestBands, bestObserved, contextKey, hudSpeedSummary, matchedConditions, minimumTrials, outcomes, sampleTrials, summarize, validateTrials, variables } from './trials.js';
+import { comparisonResult, bestBands, bestObserved, contextKey, hudSpeedSummary, matchedConditions, minimumTrials, outcomes, sampleTrials, summarize, validateTrials, variables } from './trials.js';
 import { animateRadar, drawChart, drawSilhouette, seriesColors } from './graphics.js';
 
 const $ = id => document.getElementById(id);
@@ -346,26 +346,78 @@ function renderLab(setupKey) {
   results.append(scroll);
 }
 
-function renderComparison(open = false) {
+function renderComparison(open = false, sample = false) {
   const container = $('compare-content');
-  const previous = container.querySelector('select')?.value;
-  container.replaceChildren();
-  const comparable = imported.filter(trial => selected.has(trial.missile));
-  const menu = element('select');
-  menu.setAttribute('aria-label', 'Comparison test setup');
-  menu.replaceChildren(...contextOptions(comparable));
-  if ([...menu.options].some(item => item.value === previous)) menu.value = previous;
-  if (menu.options.length) {
-    const label = element('label', 'Imported test setup ', 'muted');
-    label.append(menu);
-    container.append(label);
-    menu.addEventListener('change', () => {
-      renderComparison();
-      container.querySelector('select').focus();
-    });
+  const ids = sample ? sampleIds : [...selected];
+  const data = (sample ? demo : imported).filter(trial => ids.includes(trial.missile));
+  const setup = element('select');
+  const scenario = element('select');
+  const controls = element('div', '', 'factor-controls');
+  const verdict = element('section', '', 'comparison-verdict');
+  verdict.setAttribute('aria-live', 'polite');
+  const details = new Map();
+  const scenarios = new Map();
+  container.replaceChildren(verdict, controls);
+  for (const [label, menu] of [['Test setup', setup], ['Matched scenario', scenario]]) {
+    const wrapper = element('label', label);
+    wrapper.append(menu);
+    controls.append(wrapper);
   }
+  setup.replaceChildren(...contextOptions(data));
+  controls.hidden = !data.length;
+
+  function updateVerdict() {
+    const rows = scenarios.get(scenario.value) ?? new Map();
+    const result = comparisonResult(ids, rows);
+    const names = result.leaders.map(id => lookup.get(id).name).join(' / ');
+    const descriptions = {
+      single: ['Choose a second variant', 'Select two or three variants in the library to compare their outcomes.'],
+      missing: ['More matched trials needed', 'Each selected variant needs at least five attempts in this exact setup and scenario.'],
+      tied: ['Tied observed hit rates', names],
+      uncertain: ['No clear winner', names + ' leads on observed hit rate, but the 95% intervals overlap.'],
+      leading: [names + ' leads', 'Highest observed hit rate, with its 95% interval above every other selected variant’s interval.'],
+    };
+    const [title, reason] = descriptions[result.state];
+    verdict.replaceChildren(element('div', sample ? 'ILLUSTRATIVE COMPARISON' : 'RECORDED GAME TRIALS', 'eyebrow'),
+      element('h3', title), element('p', reason, 'muted'));
+    if (!data.length && !sample) {
+      const example = element('button', 'Explore a sample comparison', 'button secondary compact');
+      example.onclick = () => renderComparison(false, true);
+      verdict.append(example);
+    } else if (sample) {
+      const back = element('button', 'Back to my variants', 'text-button compact');
+      back.onclick = () => renderComparison();
+      verdict.append(back);
+    }
+    for (const id of ids) {
+      const row = rows.get(id);
+      const detail = details.get(id);
+      detail.replaceChildren(element('strong', row ? percent.format(row.fraction) + ' hit rate' : 'No matched attempts'),
+        element('p', row ? row.hits + '/' + row.total + ' hits · 95% interval ' + percent.format(row.lower) + '–' + percent.format(row.upper) : 'Record this scenario in the Trial Lab.', 'muted'));
+      detail.closest('article').classList.toggle('comparison-leader', result.state === 'leading' && result.leaders.includes(id));
+    }
+  }
+
+  function updateScenarios() {
+    scenarios.clear();
+    for (const id of ids) {
+      const trials = data.filter(trial => trial.missile === id && contextKey(trial) === setup.value);
+      for (const row of summarize(trials)) {
+        const key = JSON.stringify(row.conditions);
+        if (!scenarios.has(key)) scenarios.set(key, new Map());
+        scenarios.get(key).set(id, row);
+      }
+    }
+    const coverage = rows => [...rows.values()].filter(row => row.total >= minimumTrials).length;
+    const sorted = [...scenarios].sort(([keyA, a], [keyB, b]) =>
+      coverage(b) - coverage(a) || b.size - a.size || keyA.localeCompare(keyB));
+    scenario.replaceChildren(...sorted.map(([key]) => option(conditionsText(JSON.parse(key)), key)));
+    updateVerdict();
+  }
+  setup.onchange = updateScenarios;
+  scenario.onchange = updateVerdict;
   const grid = element('div', '', 'comparison-grid compact');
-  for (const id of selected) {
+  for (const id of ids) {
     const item = lookup.get(id);
     const card = element('article', '', 'comparison-card');
     const diagram = element('canvas');
@@ -377,24 +429,14 @@ function renderComparison(open = false) {
       ['GAME-DATA FAMILY', item.family],
       ['SOURCE ID', item.gameKey],
     ]) list.append(element('dt', label), element('dd', value));
-    const trials = comparable.filter(trial => trial.missile === id && contextKey(trial) === menu.value);
-    const observations = summarize(trials);
-    const best = bestObserved(observations);
-    const speedGroup = matchedConditions(observations, 'speed')[0];
-    const speeds = bestBands(speedGroup);
-    const detail = best
-      ? `${best.hits}/${best.total} hits · ${percent.format(best.fraction)} observed. ${conditionsText(best.conditions)}.`
-      : trials.length ? `${trials.length} trials. No scenario has five trials yet.` : 'No imported results for this setup.';
-    card.append(element('h3', item.name), diagram, list, element('p', detail, 'muted'));
-    if (speeds.length) {
-      const conditions = speedGroup.controls.map(([name, value]) => `${variables[name].label.toLowerCase()} ${value.toLowerCase()}`);
-      card.append(element('p', `Best matched speed · ${speeds.map(row => row.conditions.speed).join(' / ')}`, 'muted compact'),
-        element('p', conditions.join(' · '), 'muted'));
-    }
+    const detail = element('div', '', 'comparison-score');
+    details.set(id, detail);
+    card.append(element('h3', item.name), detail, diagram, list);
     grid.append(card);
     requestAnimationFrame(() => drawSilhouette(diagram));
   }
   container.append(grid);
+  updateScenarios();
   if (open && !$('compare-dialog').open) $('compare-dialog').showModal();
 }
 

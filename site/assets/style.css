@@ -218,3 +218,8 @@ dialog::backdrop { background: #000b; }
   #clear-log { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .factor-fill { animation: none; } }
+.comparison-verdict { background: #203328; border: 1px solid #45694e; border-radius: 6px; padding: 14px; margin-bottom: 14px; }
+.comparison-verdict h3 { margin: 5px 0; font-size: 23px; }
+.comparison-score { border-block: 1px solid var(--border); padding-block: 10px; margin-bottom: 8px; }
+.comparison-score strong { font: 600 18px var(--mono); }
+.comparison-leader { border-color: var(--green); }
