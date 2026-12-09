@@ -12,6 +12,8 @@
       "angle": "Forward",
       "distance": "Medium",
       "countermeasures": "None",
+      "sensorMode": "Example game HUD mode",
+      "outcome": "Hit",
       "hit": true
     }
   ]

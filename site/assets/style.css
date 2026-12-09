@@ -136,11 +136,35 @@ tr.is-selected td, tr.best td { background: #223328; }
 .trial-note, .empty-state { padding: 12px 18px 17px; }
 .trial-note strong { color: var(--green); }
 .trial-note p + p { margin-top: 4px; }
-.trial-bars { display: grid; gap: 8px; padding: 0 18px 18px; max-width: 680px; }
-.trial-bars > div { display: grid; grid-template-columns: 90px 1fr 60px; align-items: center; gap: 9px; color: var(--muted); font: 11px var(--mono); }
-.trial-bars meter { width: 100%; height: 15px; accent-color: var(--green); }
-.trial-bars meter::-webkit-meter-optimum-value { background: var(--green); }
-.trial-bars meter::-webkit-meter-bar { background: #24352a; border: 0; }
+.radar-motion { color: var(--green); font: inherit; }
+.trial-recorder { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--border); }
+.trial-recorder summary { cursor: pointer; color: var(--green); font-weight: 650; font-size: 13px; }
+.recorder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin: 15px 0; }
+.recorder-fields { display: contents; }
+.recorder-grid label, .factor-controls label { display: grid; align-content: start; gap: 5px; min-width: 0; color: var(--muted); font-size: 12px; }
+.recorder-grid input { width: 100%; color: var(--ink); background: var(--inset); border: 1px solid #354239; border-radius: 5px; padding: 8px 10px; font-size: 13px; }
+.lab-analysis { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; margin-top: 14px; }
+.speed-panel { background: radial-gradient(ellipse at 92% 10%, #273e2e, transparent 75%), var(--panel); }
+.speed-result, .outcome-breakdown { padding: 0 18px 16px; }
+.speed-value { color: var(--green); font-size: clamp(24px, 4vw, 43px); letter-spacing: -.05em; font-weight: 750; line-height: 1.15; }
+.speed-label { color: var(--ink); font-size: 13px; margin: 5px 0 10px; }
+.speed-evidence { color: var(--ink); font: 11px/1.6 var(--mono); }
+.speed-result .muted { margin-top: 5px; }
+.outcome-list { padding: 0; margin: 8px 0 0; list-style: none; }
+.outcome-list li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--border-soft); font-size: 13px; }
+.outcome-list strong { font-family: var(--mono); }
+.factor-panel { grid-column: 1 / -1; }
+.factor-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 10px; margin: 0 18px 11px; }
+.factor-controls select { width: 100%; text-overflow: ellipsis; }
+.factor-caption { margin: 0 18px; }
+.factor-bands { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 10px; list-style: none; margin: 10px 18px 17px; padding: 0; }
+.factor-band { background: var(--inset); border: 1px solid var(--border); border-radius: 6px; padding: 10px; }
+.factor-band-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px; min-height: 23px; font-size: 13px; }
+.factor-track { position: relative; height: 8px; margin: 9px 0; background: #24342a; border-radius: 3px; }
+.factor-fill, .factor-interval { position: absolute; display: block; }
+.factor-fill { inset: 0 auto 0 0; width: calc(100% * var(--fraction)); border-radius: 3px; background: #6ea87b; transform-origin: left center; animation: factor-reveal 440ms ease-out both; }
+.factor-interval { top: 3px; height: 2px; min-width: 1px; background: #e2ffdf; }
+@keyframes factor-reveal { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .sources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
 .prose { padding: 18px; }
 .prose h2 { margin: 0 0 8px; }
@@ -179,7 +203,7 @@ dialog::backdrop { background: #000b; }
   .stats, .sources-grid { grid-template-columns: 1fr 1fr; }
   .stats > div:nth-child(3) { border-left: 0; }
   .stats > div:nth-child(n+3) { border-top: 1px solid var(--border); }
-  .overview-grid, .lab-toolbar { grid-template-columns: 1fr; }
+  .overview-grid, .lab-toolbar, .lab-analysis, .factor-controls { grid-template-columns: 1fr; }
   .catalog { margin-top: 24px; }
   .section-head h2 { font-size: 28px; }
   .footer { align-items: start; }
@@ -193,4 +217,4 @@ dialog::backdrop { background: #000b; }
   .compare-dock { align-items: stretch; flex-direction: column; }
   #clear-log { margin-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .factor-fill { animation: none; } }

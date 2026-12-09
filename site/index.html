@@ -48,7 +48,7 @@
         <section class="panel radar-panel" aria-labelledby="radar-title">
           <div class="panel-head"><div><div class="eyebrow">DISPLAY EXAMPLE</div><h2 id="radar-title">Radar scope</h2></div><div class="segmented" id="radar-modes" aria-label="Radar display mode"><button type="button" aria-pressed="true" data-mode="search">SRC</button><button type="button" aria-pressed="false" data-mode="track">TRK</button></div></div>
           <canvas id="radar-canvas" role="img" aria-label="Stylized game radar scope showing contacts by relative bearing and range"></canvas>
-          <div class="plot-footer"><span><i class="legend-dot"></i><span id="radar-description">Search mode · example contacts</span></span><span>ILLUSTRATIVE</span></div>
+          <div class="plot-footer"><span><i class="legend-dot"></i><span id="radar-description">Search mode · example contacts</span></span><button type="button" class="text-button radar-motion" id="radar-motion" aria-pressed="false">Pause sweep</button></div>
         </section>
 
         <section class="panel chart-panel" aria-labelledby="chart-title">
@@ -86,9 +86,43 @@
           <label>Missile variant<select id="trial-missile"></select></label>
           <label>Test setup<select id="trial-context"></select></label>
         </div>
-        <div class="import-row"><label class="button primary file-button">Import trial JSON<input id="import-file" type="file" accept=".json,application/json"></label><a id="download-template" href="./data/trial-template.json" download>Download template</a><button type="button" id="clear-log" class="text-button">Clear imported trials</button></div>
+        <div class="import-row"><label class="button primary file-button">Import trial JSON<input id="import-file" type="file" accept=".json,application/json"></label><a id="download-template" href="./data/trial-template.json" download>Download template</a><button type="button" id="export-log" class="text-button" disabled>Export trial log</button><button type="button" id="clear-log" class="text-button">Clear imported trials</button></div>
         <p id="import-status" role="status" class="muted"></p>
-        <p class="muted compact">Trials are stored in this browser. Use consistent, platform-relative gameplay bands and change only the test variables you intend to compare.</p>
+        <p class="muted compact">Trials are stored in this browser. Keep your speed and altitude bands consistent for each platform and use the same target setup across runs.</p>
+        <details class="trial-recorder"><summary>Record a custom-battle trial</summary>
+          <form id="trial-form">
+            <div class="recorder-grid">
+              <label>Missile variant<select name="missile" required></select></label>
+              <label>Game patch<input name="patch" required maxlength="20" autocomplete="off"></label>
+              <label>Game mode<input name="mode" required value="Custom battle" maxlength="120" autocomplete="off"></label>
+              <label>Launcher platform<input name="platform" required maxlength="120" autocomplete="off"></label>
+              <label>Target setup<input name="target" required maxlength="120" autocomplete="off"></label>
+              <label>Sensor mode (optional)<input name="sensorMode" maxlength="120" autocomplete="off"></label>
+              <div id="recorder-factors" class="recorder-fields"></div>
+              <label>Game HUD IAS (km/h, optional)<input name="hudIasKmh" type="number" min="0" step="any" inputmode="decimal"></label>
+              <label>Outcome<select name="outcome" required></select></label>
+            </div>
+            <button type="submit" class="button secondary">Save trial</button>
+          </form>
+        </details>
+      </div>
+      <div id="lab-analysis" class="lab-analysis" hidden>
+        <section class="panel speed-panel" aria-labelledby="speed-title">
+          <div class="panel-head"><div><div class="eyebrow">MATCHED TRIALS</div><h2 id="speed-title">Optimal launch speed</h2></div><span class="status-chip" id="speed-evidence"></span></div>
+          <div id="speed-result" class="speed-result" aria-live="polite"></div>
+        </section>
+        <section class="panel outcome-panel" aria-labelledby="outcomes-title">
+          <div class="panel-head"><div><div class="eyebrow">SELECTED TEST SETUP</div><h2 id="outcomes-title">Outcome breakdown</h2></div></div>
+          <div id="outcome-breakdown" class="outcome-breakdown"></div>
+        </section>
+        <section class="panel factor-panel" aria-labelledby="factors-title">
+          <div class="panel-head"><div><div class="eyebrow">ONE FACTOR AT A TIME</div><h2 id="factors-title">Launch conditions</h2></div></div>
+          <div class="factor-controls">
+            <label>Compare factor<select id="lab-factor"></select></label>
+            <label>Hold these conditions fixed<select id="lab-stratum"></select></label>
+          </div>
+          <div id="factor-results" aria-live="polite"></div>
+        </section>
       </div>
       <section class="panel lab-results" aria-labelledby="observations-title">
         <div class="panel-head"><div><div id="trial-eyebrow" class="eyebrow">IMPORTED OBSERVATIONS</div><h2 id="observations-title">Results by scenario</h2></div></div>
@@ -102,7 +136,8 @@
       <div class="sources-grid">
         <article class="panel prose"><h2>Patch snapshot</h2><p id="source-description"></p><ul><li><a id="official-source">Official War Thunder changelog ↗</a></li><li><a id="export-source">Pinned game-data export ↗</a></li><li><a href="./data/catalog.json">Download catalog JSON ↗</a></li></ul></article>
         <article class="panel prose"><h2>Catalog coverage</h2><p>The catalog lists named variants found in the patch export. It can include event-only or unused assets, and coverage of ground and naval variants depends on the reviewed ammunition list. Game-data family describes a source label or identifier, so shared weapons may appear across several nations in game.</p><p>Unclassified entries have no reviewed guidance classification. Guidance labels describe the game catalog.</p></article>
-        <article class="panel prose"><h2>Comparing trials</h2><p>A setup groups trials by game patch, game mode, launcher platform, and target setup. Each scenario varies the recorded speed, altitude, angle, distance, and countermeasure bands. The table shows observed hit proportions and 95% Wilson score intervals. Among scenarios with at least five trials, the highlighted row has the highest lower bound.</p><p>Observations apply to the setup and bands tested. The sample dataset illustrates the charts with synthetic results.</p></article>
+        <article class="panel prose"><h2>Comparing trials</h2><p>A setup groups trials by game patch, game mode, launcher platform, target setup, and optional sensor mode. A matched comparison holds the other recorded factors fixed. At least two bands with five trials each are required to rank a factor. Ranking uses the lower bound of the 95% Wilson interval, then the observed hit rate. Ties remain visible.</p><p>Recorded IAS is the launcher’s indicated airspeed from the in-game HUD. The speed card summarizes the readings in the top band and applies to the selected setup. Sample outcomes are synthetic.</p></article>
+        <article class="panel prose"><h2>Game mechanics references</h2><ul><li><a href="https://wiki.warthunder.com/mechanics/198-airborne-radars">Airborne radar modes and controls ↗</a></li><li><a href="https://wiki.warthunder.com/video/7468-how-to-read-radar">Reading the in-game radar display ↗</a></li><li><a href="https://wiki.warthunder.com/mechanics/5076-dipole-radar-confusing-reflectors-chaff">Chaff in War Thunder ↗</a></li><li><a href="https://wiki.warthunder.com/video/4918-new-aircraft-ui">Radar and weapon-selector HUD changes ↗</a></li></ul></article>
         <article class="panel prose"><h2>Artwork &amp; affiliation</h2><p>The radar is an original diagram of a generic in-game display. The relative bearing and distance markers are diagram coordinates. The fighter artwork is an original generated illustration.</p><p>War Thunder is a trademark of Gaijin Entertainment. This is an independent fan project.</p></article>
       </div>
     </section>

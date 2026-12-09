@@ -6,6 +6,9 @@ export const variables = {
   countermeasures: { label: 'Countermeasures', values: ['None', 'Deployed'] },
 };
 
+export const outcomes = ['Hit', 'No lock', 'Lost track', 'Miss', 'Unspecified'];
+export const minimumTrials = 5;
+
 export function validateTrials(document, allowedMissiles) {
   if (document?.schema !== 1 || !Array.isArray(document.trials)) {
     throw new Error('Use a JSON document with schema 1 and a trials array.');
@@ -26,12 +29,26 @@ export function validateTrials(document, allowedMissiles) {
       record[field] = trial[field];
     }
     if (typeof trial.hit !== 'boolean') fail('hit outcome');
+    if (trial.sensorMode !== undefined) {
+      if (typeof trial.sensorMode !== 'string' || trial.sensorMode.length > 120) fail('sensor mode');
+      if (trial.sensorMode.trim()) record.sensorMode = trial.sensorMode.trim();
+    }
+    if (trial.hudIasKmh !== undefined) {
+      if (!Number.isFinite(trial.hudIasKmh) || trial.hudIasKmh < 0) fail('HUD indicated speed');
+      record.hudIasKmh = trial.hudIasKmh;
+    }
+    if (trial.outcome !== undefined) {
+      if (!outcomes.includes(trial.outcome) || (trial.outcome === 'Hit') !== trial.hit) fail('outcome detail');
+      record.outcome = trial.outcome;
+    }
     return { ...record, hit: trial.hit };
   });
 }
 
 export function contextKey(trial) {
-  return JSON.stringify([trial.patch, trial.mode, trial.platform, trial.target]);
+  const context = [trial.patch, trial.mode, trial.platform, trial.target];
+  if (trial.sensorMode) context.push(trial.sensorMode);
+  return JSON.stringify(context);
 }
 
 /** A two-sided 95% Wilson score interval for a binomial proportion. */
@@ -53,9 +70,10 @@ export function summarize(trials) {
   for (const trial of trials) {
     const conditions = Object.fromEntries(Object.keys(variables).map(key => [key, trial[key]]));
     const key = JSON.stringify([trial.missile, contextKey(trial), conditions]);
-    const group = groups.get(key) ?? { conditions, hits: 0, total: 0 };
+    const group = groups.get(key) ?? { conditions, hits: 0, total: 0, hudSpeedsMps: [] };
     group.total += 1;
     group.hits += Number(trial.hit);
+    if (Number.isFinite(trial.hudIasKmh)) group.hudSpeedsMps.push(trial.hudIasKmh / 3.6);
     groups.set(key, group);
   }
   return [...groups.values()].map(group => ({ ...group, ...wilson(group.hits, group.total) }))
@@ -63,7 +81,40 @@ export function summarize(trials) {
 }
 
 export function bestObserved(rows) {
-  return rows.find(row => row.total >= 5);
+  return rows.find(row => row.total >= minimumTrials);
+}
+
+/** Group one launch factor by identical values of every other recorded factor in one test setup. */
+export function matchedConditions(rows, field) {
+  const groups = new Map();
+  for (const row of rows) {
+    const controls = Object.entries(row.conditions).filter(([name]) => name !== field);
+    const id = JSON.stringify(controls);
+    const group = groups.get(id) ?? { id, controls, bands: [], eligible: 0, total: 0 };
+    group.bands.push(row);
+    group.eligible += Number(row.total >= minimumTrials);
+    group.total += row.total;
+    groups.set(id, group);
+  }
+  return [...groups.values()].sort((a, b) => b.eligible - a.eligible || b.bands.length - a.bands.length || b.total - a.total);
+}
+
+export function bestBands(group) {
+  const eligible = group?.bands.filter(row => row.total >= minimumTrials) ?? [];
+  if (eligible.length < 2) return [];
+  const lower = Math.max(...eligible.map(row => row.lower));
+  const qualified = eligible.filter(row => row.lower === lower);
+  const fraction = Math.max(...qualified.map(row => row.fraction));
+  return qualified.filter(row => row.fraction === fraction);
+}
+
+/** Summarize War Thunder HUD indicated airspeed in m/s within one observed speed band. */
+export function hudSpeedSummary(speedsMps) {
+  if (!speedsMps.length) return null;
+  const sorted = [...speedsMps].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 ? sorted[middle] : sorted[middle - 1] / 2 + sorted[middle] / 2;
+  return { count: sorted.length, median, low: sorted[0], high: sorted.at(-1) };
 }
 
 export function sampleTrials(patch, ids) {
@@ -79,6 +130,7 @@ export function sampleTrials(patch, ids) {
     };
     const attempts = (conditions, hits) => Array.from({ length: 10 }, (_, trial) => ({
       ...baseline, ...conditions, hit: trial < hits,
+      outcome: trial < hits ? 'Hit' : ['Miss', 'Lost track', 'No lock'][trial % 3],
     }));
     const speedAltitude = matrices[index].flatMap((column, speedIndex) =>
       column.flatMap((hits, altitudeIndex) => attempts({

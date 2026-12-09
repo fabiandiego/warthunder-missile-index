@@ -34,7 +34,7 @@ The published catalog is generated from named rocket definitions and localized s
 
 ## Bring custom-battle results
 
-Download the template from the Trial lab and use a catalog ID for each missile. Record each attempt as a JSON object and mark `hit` true or false. Keep your platform-relative bands consistent across comparable trials.
+Record an attempt in the Trial Lab or download the JSON template and use a catalog ID for each missile. Keep your platform-relative bands consistent across comparable trials. An attempt can include a failure to acquire a lock, and the reported rate is hits per attempt.
 
 | Field | Accepted values |
 | --- | --- |
@@ -46,7 +46,16 @@ Download the template from the Trial lab and use a catalog ID for each missile. 
 | `distance` | Near, Medium, Far |
 | `countermeasures` | None, Deployed |
 | `hit` | JSON boolean |
+| `hudIasKmh` | Optional non-negative indicated airspeed reading in km/h from the War Thunder HUD |
+| `sensorMode` | Optional HUD sensor mode used to keep trials in separate setups |
+| `outcome` | Optional Hit, No lock, Lost track, Miss, or Unspecified. The value must agree with `hit`. |
 
-Imports replace the previous browser-local log. The Trial lab reports hit proportions and two-sided 95% Wilson score intervals. A best observed scenario requires at least five trials and is ranked by its lower interval bound. The illustrative dataset is synthetic.
+Imports replace the previous browser-local log. You can export the recorded and imported trials together. The original schema 1 format remains supported.
+
+In **Launch conditions**, choose a variable and hold the other recorded variables fixed. Each band shows the observed hit proportion and a two-sided 95% Wilson score interval. A comparison can rank bands once at least two have five or more trials. It ranks by the lower confidence bound, then by observed hit rate, and shows ties. **Optimal launch speed** reports the best observed speed band in the matched setup and summarizes any game HUD IAS readings for that band. The illustrative dataset is synthetic.
+
+- [Airborne radar modes and controls](https://wiki.warthunder.com/mechanics/198-airborne-radars)
+- [Reading the in-game radar display](https://wiki.warthunder.com/video/7468-how-to-read-radar)
+- [Radar and weapon-selector HUD changes](https://wiki.warthunder.com/video/4918-new-aircraft-ui)
 
 War Thunder is a trademark of Gaijin Entertainment.

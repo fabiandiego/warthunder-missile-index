@@ -1,5 +1,5 @@
-import { bestObserved, contextKey, sampleTrials, summarize, validateTrials, variables } from './trials.js';
-import { drawChart, drawRadar, drawSilhouette, seriesColors } from './graphics.js';
+import { bestBands, bestObserved, contextKey, hudSpeedSummary, matchedConditions, minimumTrials, outcomes, sampleTrials, summarize, validateTrials, variables } from './trials.js';
+import { animateRadar, drawChart, drawSilhouette, seriesColors } from './graphics.js';
 
 const $ = id => document.getElementById(id);
 const pageSize = 10;
@@ -18,7 +18,9 @@ let page = 0;
 let alphabetical = false;
 let ascending = true;
 let radarMode = 'search';
+let labRows = [];
 const selected = new Set();
+const matchedSelection = new Map();
 
 function element(tag, value = '', className = '') {
   const node = document.createElement(tag);
@@ -178,10 +180,10 @@ function contextOptions(trials) {
   return [...new Set(trials.map(contextKey))].sort().map(key => option(JSON.parse(key).join(' · '), key));
 }
 
-function defineTrialSelection() {
+function defineTrialSelection(missileId, setupKey) {
   const data = $('dataset').value === 'sample' ? demo : imported;
   const menu = $('trial-missile');
-  const current = menu.value;
+  const current = missileId ?? menu.value;
   const available = new Set(data.map(trial => trial.missile));
   menu.replaceChildren(...[...available].sort().map(id => {
     const item = lookup.get(id);
@@ -189,32 +191,131 @@ function defineTrialSelection() {
   }));
   if (!available.size) menu.add(option('No missile trials', ''));
   if (available.has(current)) menu.value = current;
-  renderLab();
+  $('export-log').disabled = !imported.length;
+  renderLab(setupKey);
 }
 
 function conditionsText(conditions) {
   return Object.entries(variables).map(([field, { label }]) => `${label.toLowerCase()} ${conditions[field].toLowerCase()}`).join(' · ');
 }
 
-function renderLab() {
+function renderSpeed(group) {
+  const winners = bestBands(group);
+  const result = $('speed-result');
+  const sample = $('dataset').value === 'sample';
+  $('speed-evidence').textContent = sample ? 'ILLUSTRATIVE' : 'OBSERVED';
+  result.replaceChildren();
+  if (!winners.length) {
+    result.append(element('p', 'Insufficient matched trials', 'speed-value'),
+      element('p', `Record at least ${minimumTrials} trials in each of two speed bands with the same altitude, angle, distance, and countermeasures.`, 'muted'));
+    return;
+  }
+  const controls = group.controls.map(([name, value]) => `${variables[name].label} ${value.toLowerCase()}`).join(' · ');
+  result.append(element('p', winners.map(row => row.conditions.speed).join(' / '), 'speed-value'),
+    element('p', winners.length === 1 ? 'Best observed speed band' : 'Tied speed bands', 'speed-label'));
+  for (const row of winners) {
+    const telemetry = hudSpeedSummary(row.hudSpeedsMps);
+    result.append(element('p', `${row.conditions.speed} · ${row.hits}/${row.total} hits (${percent.format(row.fraction)}) · 95% interval ${percent.format(row.lower)}–${percent.format(row.upper)}`, 'speed-evidence'));
+    if (telemetry) {
+      const kmh = value => number.format(Math.round(value * 3.6));
+      result.append(element('p', `${kmh(telemetry.median)} km/h median game HUD IAS · ${kmh(telemetry.low)}–${kmh(telemetry.high)} km/h recorded across ${telemetry.count} of ${row.total} trials`, 'muted'));
+    }
+  }
+  result.append(element('p', controls, 'muted compact'));
+}
+
+function renderFactors() {
+  const field = $('lab-factor').value;
+  const menu = $('lab-stratum');
+  const groups = matchedConditions(labRows, field);
+  menu.replaceChildren(...groups.map(group => option(
+    group.controls.map(([name, value]) => `${variables[name].label} ${value.toLowerCase()}`).join(' · '), group.id,
+  )));
+  const group = groups.find(item => item.id === matchedSelection.get(field)) ?? groups[0];
+  menu.disabled = !group;
+  if (group) menu.value = group.id;
+
+  const speedGroups = field === 'speed' ? groups : matchedConditions(labRows, 'speed');
+  renderSpeed(speedGroups.find(item => item.id === matchedSelection.get('speed')) ?? speedGroups[0]);
+
+  const result = $('factor-results');
+  result.replaceChildren();
+  if (!group) return;
+  const winners = bestBands(group);
+  const caption = winners.length
+    ? `Compared ${group.eligible} eligible bands. The highest lower confidence bound ranks first.`
+    : `A ranked comparison needs two bands with at least ${minimumTrials} trials each.`;
+  result.append(element('p', caption, 'factor-caption muted'));
+  const bands = element('ul', '', 'factor-bands');
+  for (const value of variables[field].values) {
+    const row = group.bands.find(band => band.conditions[field] === value);
+    if (!row) continue;
+    const item = element('li', '', 'factor-band');
+    const heading = element('div', '', 'factor-band-label');
+    heading.append(element('strong', value));
+    if (winners.includes(row)) heading.append(element('span', winners.length === 1 ? 'BEST OBSERVED' : 'TIED', 'status-chip'));
+    const track = element('div', '', 'factor-track');
+    track.setAttribute('aria-hidden', 'true');
+    const bar = element('span', '', 'factor-fill');
+    bar.style.setProperty('--fraction', row.fraction);
+    const interval = element('span', '', 'factor-interval');
+    interval.style.left = `${row.lower * 100}%`;
+    interval.style.width = `${(row.upper - row.lower) * 100}%`;
+    track.append(bar, interval);
+    item.append(heading, track, element('span', `${row.hits}/${row.total} hits · ${percent.format(row.fraction)} · 95% interval ${percent.format(row.lower)}–${percent.format(row.upper)}`, 'muted'));
+    bands.append(item);
+  }
+  result.append(bands);
+}
+
+function renderOutcomes(trials, sample) {
+  const counts = new Map(outcomes.map(outcome => [outcome, 0]));
+  for (const trial of trials) {
+    const outcome = trial.outcome ?? (trial.hit ? 'Hit' : 'Unspecified');
+    counts.set(outcome, counts.get(outcome) + 1);
+  }
+  const list = element('ul', '', 'outcome-list');
+  for (const [outcome, count] of counts) {
+    if (!count) continue;
+    const item = element('li');
+    item.append(element('span', outcome), element('strong', `${number.format(count)} · ${percent.format(count / trials.length)}`));
+    list.append(item);
+  }
+  $('outcome-breakdown').replaceChildren(element('p', `${number.format(trials.length)} ${sample ? 'illustrative' : 'recorded'} attempts`, 'muted'), list);
+}
+
+function renderLab(setupKey) {
   const sample = $('dataset').value === 'sample';
   const data = (sample ? demo : imported).filter(item => item.missile === $('trial-missile').value);
   const context = $('trial-context');
-  const current = context.value;
+  const current = typeof setupKey === 'string' ? setupKey : context.value;
   context.replaceChildren(...contextOptions(data));
   if ([...context.options].some(item => item.value === current)) context.value = current;
   if (!data.length) context.add(option('No recorded setup', ''));
   const all = data.filter(item => contextKey(item) === context.value);
   const rows = summarize(all);
+  labRows = rows;
   const summary = $('trial-summary');
   const results = $('trial-results');
   $('trial-eyebrow').textContent = sample ? 'ILLUSTRATIVE SAMPLE' : 'IMPORTED OBSERVATIONS';
   summary.replaceChildren();
   results.replaceChildren();
+  $('lab-analysis').hidden = !rows.length;
   if (!rows.length) {
-    summary.append(element('p', 'Import a trial log or select the illustrative sample to see results here.', 'empty-state muted'));
+    const empty = element('div', '', 'empty-state');
+    const button = element('button', 'Load illustrative trials', 'button secondary compact');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      $('dataset').value = 'sample';
+      defineTrialSelection();
+      $('dataset').focus();
+    });
+    empty.append(element('p', 'Import a trial log or load the illustrative sample to explore the launch-speed comparison.', 'muted'), button);
+    summary.append(empty);
     return;
   }
+  renderFactors();
+  renderOutcomes(all, sample);
   const note = element('div', '', 'trial-note muted');
   const best = bestObserved(rows);
   note.append(element('p', `${number.format(all.length)} trials across ${rows.length} scenarios in this setup.`));
@@ -225,17 +326,6 @@ function renderLab() {
   } else note.append(element('p', 'A scenario needs at least five trials to qualify as best observed.'));
   summary.append(note);
 
-  const bars = element('div', '', 'trial-bars');
-  for (const [index, row] of rows.slice(0, 4).entries()) {
-    const bar = element('div');
-    const meter = element('meter');
-    meter.max = 1;
-    meter.value = row.fraction;
-    meter.setAttribute('aria-label', conditionsText(row.conditions));
-    bar.append(element('span', `Scenario ${index + 1}`), meter, element('span', percent.format(row.fraction)));
-    bars.append(bar);
-  }
-  summary.append(bars);
   const scroll = element('div', '', 'table-scroll');
   const table = element('table');
   const head = table.createTHead().insertRow();
@@ -288,11 +378,19 @@ function renderComparison(open = false) {
       ['SOURCE ID', item.gameKey],
     ]) list.append(element('dt', label), element('dd', value));
     const trials = comparable.filter(trial => trial.missile === id && contextKey(trial) === menu.value);
-    const best = bestObserved(summarize(trials));
+    const observations = summarize(trials);
+    const best = bestObserved(observations);
+    const speedGroup = matchedConditions(observations, 'speed')[0];
+    const speeds = bestBands(speedGroup);
     const detail = best
       ? `${best.hits}/${best.total} hits · ${percent.format(best.fraction)} observed. ${conditionsText(best.conditions)}.`
       : trials.length ? `${trials.length} trials. No scenario has five trials yet.` : 'No imported results for this setup.';
     card.append(element('h3', item.name), diagram, list, element('p', detail, 'muted'));
+    if (speeds.length) {
+      const conditions = speedGroup.controls.map(([name, value]) => `${variables[name].label.toLowerCase()} ${value.toLowerCase()}`);
+      card.append(element('p', `Best matched speed · ${speeds.map(row => row.conditions.speed).join(' / ')}`, 'muted compact'),
+        element('p', conditions.join(' · '), 'muted'));
+    }
     grid.append(card);
     requestAnimationFrame(() => drawSilhouette(diagram));
   }
@@ -320,13 +418,11 @@ async function importFile(event) {
   try {
     if (file.size > 5_000_000) throw new Error('Choose a JSON file smaller than 5 MB.');
     const next = validateTrials(JSON.parse(await file.text()), lookup);
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({ schema: 1, trials: next }));
+    if (storeTrials(next)) {
       $('import-status').textContent = `Loaded ${number.format(next.length)} trials and replaced the previous imported log.`;
-    } catch {
+    } else {
       $('import-status').textContent = `Loaded ${number.format(next.length)} trials for this session. Browser storage is unavailable or full.`;
     }
-    imported = next;
     $('dataset').value = 'observed';
     defineTrialSelection();
   } catch (error) {
@@ -334,6 +430,57 @@ async function importFile(event) {
   } finally {
     event.target.value = '';
   }
+}
+
+function storeTrials(trials) {
+  imported = trials;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ schema: 1, trials }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function setupRecorder() {
+  const form = $('trial-form');
+  form.elements.namedItem('missile').replaceChildren(...catalog.missiles.map(item => option(`${item.name} · ${item.role}`, item.id)));
+  form.elements.namedItem('patch').value = catalog.patch;
+  form.elements.namedItem('outcome').replaceChildren(...outcomes.map(value => option(value, value)));
+  for (const [field, { label, values }] of Object.entries(variables)) {
+    $('lab-factor').add(option(label, field));
+    const control = element('select');
+    control.name = field;
+    control.replaceChildren(...values.map(value => option(value, value)));
+    const wrapper = element('label', label);
+    wrapper.append(control);
+    $('recorder-factors').append(wrapper);
+  }
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const trial = Object.fromEntries(new FormData(form));
+    if (trial.hudIasKmh === '') delete trial.hudIasKmh;
+    else trial.hudIasKmh = Number(trial.hudIasKmh);
+    trial.hit = trial.outcome === 'Hit';
+    try {
+      const [record] = validateTrials({ schema: 1, trials: [trial] }, lookup);
+      const saved = storeTrials([...imported, record]);
+      $('import-status').textContent = saved ? 'Trial saved in this browser.' : 'Trial saved for this session. Browser storage is unavailable or full.';
+      $('dataset').value = 'observed';
+      defineTrialSelection(record.missile, contextKey(record));
+    } catch (error) {
+      $('import-status').textContent = error.message;
+    }
+  });
+}
+
+function exportTrials() {
+  const file = new Blob([JSON.stringify({ schema: 1, trials: imported }, null, 2)], { type: 'application/json' });
+  const link = element('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'war-thunder-trials.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
 function attachEvents() {
@@ -353,6 +500,7 @@ function attachEvents() {
   $('prev-page').addEventListener('click', () => { page -= 1; renderCatalog(); });
   $('next-page').addEventListener('click', () => { page += 1; renderCatalog(); });
   for (const id of ['open-comparison', 'dock-comparison']) $(id).addEventListener('click', () => renderComparison(true));
+  const radar = animateRadar($('radar-canvas'), $('radar-motion'));
   for (const button of $('radar-modes').querySelectorAll('button')) {
     button.addEventListener('click', () => {
       radarMode = button.dataset.mode;
@@ -360,13 +508,19 @@ function attachEvents() {
         control.setAttribute('aria-pressed', String(control === button));
       }
       $('radar-description').textContent = radarMode === 'track' ? 'Track mode · selected example contact' : 'Search mode · example contacts';
-      drawRadar($('radar-canvas'), radarMode);
+      radar.setMode(radarMode);
     });
   }
   $('chart-variable').addEventListener('change', graph);
-  $('dataset').addEventListener('change', defineTrialSelection);
+  $('dataset').addEventListener('change', () => defineTrialSelection());
   for (const id of ['trial-context', 'trial-missile']) $(id).addEventListener('change', renderLab);
+  $('lab-factor').addEventListener('change', renderFactors);
+  $('lab-stratum').addEventListener('change', event => {
+    matchedSelection.set($('lab-factor').value, event.target.value);
+    renderFactors();
+  });
   $('import-file').addEventListener('change', importFile);
+  $('export-log').addEventListener('click', exportTrials);
   $('clear-log').addEventListener('click', () => {
     try {
       localStorage.removeItem(storageKey);
@@ -377,11 +531,7 @@ function attachEvents() {
     imported = [];
     defineTrialSelection();
   });
-  const observer = new ResizeObserver(() => {
-    drawRadar($('radar-canvas'), radarMode);
-    graph();
-  });
-  observer.observe($('radar-canvas'));
+  const observer = new ResizeObserver(graph);
   observer.observe($('overview-chart'));
 }
 
@@ -407,6 +557,7 @@ async function start() {
   chart.id = 'outcomes-canvas';
   chart.setAttribute('role', 'img');
   $('overview-chart').append(chart);
+  setupRecorder();
   loadSavedTrials();
   defineTrialSelection();
   renderTabs();

@@ -5,11 +5,17 @@ function surface(canvas) {
   const { width, height } = canvas.getBoundingClientRect();
   if (width < 2 || height < 2) return null;
   const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(width * ratio);
-  canvas.height = Math.round(height * ratio);
+  const pixelWidth = Math.round(width * ratio);
+  const pixelHeight = Math.round(height * ratio);
+  if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+  if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
   const ctx = canvas.getContext('2d');
-  ctx.scale(ratio, ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.clearRect(0, 0, width, height);
   ctx.font = mono;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.lineWidth = 1;
   return { ctx, width, height };
 }
 
@@ -22,7 +28,7 @@ function segment(ctx, x1, y1, x2, y2, color) {
 }
 
 /** Draw a schematic radar scope in normalized, unitless display coordinates. */
-export function drawRadar(canvas, mode) {
+export function drawRadar(canvas, mode, phase = .5) {
   const target = surface(canvas);
   if (!target) return;
   const { ctx, width, height } = target;
@@ -32,6 +38,8 @@ export function drawRadar(canvas, mode) {
   const start = -Math.PI * .83;
   const end = -Math.PI * .17;
   const line = '#2c5940';
+  const scanAngle = start + (end - start) * (1 - Math.abs(phase * 2 - 1));
+  const beamAngle = mode === 'track' ? -73 * Math.PI / 180 : scanAngle;
 
   const background = ctx.createRadialGradient(x, y, 4, x, y, radius * 1.35);
   background.addColorStop(0, '#173a25');
@@ -44,7 +52,7 @@ export function drawRadar(canvas, mode) {
   }
   ctx.beginPath();
   ctx.moveTo(x, y);
-  ctx.arc(x, y, radius, -.65 * Math.PI, -.51 * Math.PI);
+  ctx.arc(x, y, radius, Math.max(start, beamAngle - .25), beamAngle);
   ctx.closePath();
   const sweep = ctx.createLinearGradient(x - radius, y, x + radius * .12, y);
   sweep.addColorStop(0, '#aaffad00');
@@ -65,7 +73,7 @@ export function drawRadar(canvas, mode) {
     const angle = (degrees - 90) * Math.PI / 180;
     segment(ctx, x, y, x + Math.cos(angle) * radius, y + Math.sin(angle) * radius, line);
   }
-  segment(ctx, x, y, x + Math.cos(-.51 * Math.PI) * radius, y + Math.sin(-.51 * Math.PI) * radius, '#77db92');
+  segment(ctx, x, y, x + Math.cos(beamAngle) * radius, y + Math.sin(beamAngle) * radius, '#77db92');
 
   const contacts = [[-28, .52], [17, .72], [43, .83], [-38, .77], [8, .36]];
   for (const [index, [degrees, distance]] of contacts.entries()) {
@@ -76,7 +84,8 @@ export function drawRadar(canvas, mode) {
     ctx.fillRect(px - 4, py - 1.5, 8, 3);
     if (mode === 'track' && index === 1) {
       ctx.strokeStyle = '#c1ffbd';
-      ctx.strokeRect(px - 10, py - 8, 20, 16);
+      const inset = Math.sin(phase * Math.PI * 2) * 2;
+      ctx.strokeRect(px - 10 - inset, py - 8 - inset, 20 + 2 * inset, 16 + 2 * inset);
       ctx.fillText('TRACK', px + 13, py + 4);
     }
   }
@@ -88,6 +97,57 @@ export function drawRadar(canvas, mode) {
   ctx.fillText('RELATIVE RANGE', width - 12, 19);
   segment(ctx, x - 5, y, x + 5, y, '#a4edaa');
   segment(ctx, x, y - 5, x, y + 5, '#a4edaa');
+}
+
+export function animateRadar(canvas, button) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let paused = false;
+  let mode = 'search';
+  let phase = .5;
+  let frame = 0;
+  let previous = -Infinity;
+  const render = () => drawRadar(canvas, mode, phase);
+  const shouldAnimate = () => visible && !document.hidden && !paused && !reduced.matches;
+
+  function tick(time) {
+    frame = 0;
+    if (!shouldAnimate()) return;
+    if (time - previous >= 32) {
+      phase = (time % 6200) / 6200;
+      previous = time;
+      render();
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function update() {
+    button.disabled = reduced.matches;
+    button.textContent = reduced.matches ? 'Reduced motion' : paused ? 'Resume sweep' : 'Pause sweep';
+    if (shouldAnimate()) {
+      if (!frame) frame = requestAnimationFrame(tick);
+    } else {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      render();
+    }
+  }
+
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  });
+  visibility.observe(canvas);
+  new ResizeObserver(render).observe(canvas);
+  document.addEventListener('visibilitychange', update);
+  reduced.addEventListener('change', update);
+  button.removeAttribute('aria-pressed');
+  button.addEventListener('click', () => {
+    paused = !paused;
+    update();
+  });
+  update();
+  return { setMode(value) { mode = value; render(); } };
 }
 
 export function drawChart(canvas, labels, series) {

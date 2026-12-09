@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { bestObserved, contextKey, sampleTrials, summarize, validateTrials, wilson } from '../site/assets/trials.js';
+import { bestBands, bestObserved, contextKey, hudSpeedSummary, matchedConditions, sampleTrials, summarize, validateTrials, wilson } from '../site/assets/trials.js';
 
 const catalog = JSON.parse(await readFile(new URL('../site/data/catalog.json', import.meta.url)));
 const template = JSON.parse(await readFile(new URL('../site/data/trial-template.json', import.meta.url)));
@@ -65,4 +65,40 @@ test('sample observations are reproducible and ready for the catalog patch', () 
   assert.ok(sample.length > 100);
   assert.equal(new Set(sample.map(contextKey)).size, 1);
   assert.equal(validateTrials({ schema: 1, trials: sample }, known).length, sample.length);
+});
+
+test('matches speed bands only within identical controls and requires two eligible bands', () => {
+  const attempts = (speed, altitude, hits, total) => Array.from({ length: total }, (_, index) => ({
+    ...example, speed, altitude, hit: index < hits,
+  }));
+  const rows = summarize([
+    ...attempts('Low', 'Low', 6, 10), ...attempts('Medium', 'Low', 8, 10),
+    ...attempts('High', 'Low', 4, 4), ...attempts('High', 'High', 10, 10),
+  ]);
+  const [matched, unmatched] = matchedConditions(rows, 'speed');
+  assert.equal(matched.eligible, 2);
+  assert.deepEqual(bestBands(matched).map(row => row.conditions.speed), ['Medium']);
+  assert.deepEqual(bestBands(unmatched), []);
+  const ties = summarize([...attempts('Low', 'Low', 0, 5), ...attempts('High', 'Low', 0, 5)]);
+  assert.equal(bestBands(matchedConditions(ties, 'speed')[0]).length, 2);
+  assert.deepEqual(bestBands(undefined), []);
+});
+
+test('retains old logs and validates optional HUD readings and outcome detail', () => {
+  const { sensorMode, outcome, ...legacy } = example;
+  assert.deepEqual(validateTrials({ schema: 1, trials: [legacy] }, known), [legacy]);
+  assert.notEqual(contextKey(example), contextKey(legacy));
+  const observations = [
+    { ...example, hudIasKmh: 360 },
+    { ...example, hudIasKmh: 720, hit: false, outcome: 'Lost track' },
+    legacy,
+  ];
+  const valid = validateTrials({ schema: 1, trials: observations }, known);
+  const readings = summarize(valid).find(row => row.total === 2).hudSpeedsMps;
+  assert.deepEqual(hudSpeedSummary(readings), { count: 2, median: 150, low: 100, high: 200 });
+  assert.deepEqual(hudSpeedSummary([0]), { count: 1, median: 0, low: 0, high: 0 });
+  assert.equal(hudSpeedSummary([]), null);
+  for (const bad of [{ hudIasKmh: -1 }, { hudIasKmh: '360' }, { hudIasKmh: Infinity }, { outcome: 'No lock' }]) {
+    assert.throws(() => validateTrials({ schema: 1, trials: [{ ...example, ...bad }] }, known));
+  }
 });
