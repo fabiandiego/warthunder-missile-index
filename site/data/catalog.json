@@ -1,0 +1,3392 @@
+{
+  "patch": "2.61.0.63",
+  "released": "2026-12-04",
+  "commit": "7e673f5a88e9c62a60e0cfabec08c3fa881763e6",
+  "changelog": "https://warthunder.com/en/game/changelog/current/1926",
+  "roles": [
+    "Air-to-air",
+    "Surface-to-air",
+    "Air-to-ground",
+    "Anti-ship",
+    "Anti-tank",
+    "Anti-radiation"
+  ],
+  "source": "https://github.com/gszabi99/War-Thunder-Datamine/tree/7e673f5a88e9c62a60e0cfabec08c3fa881763e6",
+  "missiles": [
+    {
+      "id": "air-to-air-a-91",
+      "name": "A-91",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "ro_a91",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aa-20-nord",
+      "name": "AA-20 Nord",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_aa20",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aam-3",
+      "name": "AAM-3",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "Japan",
+      "gameKey": "jp_aam3",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aam-4",
+      "name": "AAM-4",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "Japan",
+      "gameKey": "jp_aam4",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-120a",
+      "name": "AIM-120A",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "USA",
+      "gameKey": "us_aim_120a",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-120b",
+      "name": "AIM-120B",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "USA",
+      "gameKey": "us_aim_120b",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-120c-5",
+      "name": "AIM-120C-5",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "USA",
+      "gameKey": "us_aim_120c_5",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-120c-7",
+      "name": "AIM-120C-7",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "USA",
+      "gameKey": "us_aim_120c_7",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-120d",
+      "name": "AIM-120D",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "USA",
+      "gameKey": "us_aim_120d",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-26b",
+      "name": "AIM-26B",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_aim_26b",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-4f",
+      "name": "AIM-4F",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_aim4f_falcon",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-4g",
+      "name": "AIM-4G",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_aim4g_falcon",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-54a",
+      "name": "AIM-54A",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "USA",
+      "gameKey": "us_aim_54a",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-54c",
+      "name": "AIM-54C",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "USA",
+      "gameKey": "us_aim_54c",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-7c",
+      "name": "AIM-7C",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "us_aim7c_sparrow",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-7d",
+      "name": "AIM-7D",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "us_aim7d_sparrow",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-7e",
+      "name": "AIM-7E",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "us_aim7e_sparrow",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-7e-2-df",
+      "name": "AIM-7E-2 (DF)",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "us_aim7e2_dogfight_sparrow",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-7f",
+      "name": "AIM-7F",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "us_aim7f_sparrow",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-7m",
+      "name": "AIM-7M",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "us_aim7m_sparrow",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-7p",
+      "name": "AIM-7P",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "us_aim7p_sparrow_fa_18",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9b",
+      "name": "AIM-9B",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9b_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9b-fgw-2",
+      "name": "AIM-9B FGW.2",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9b_fgw_2_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9c",
+      "name": "AIM-9C",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9c_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9d",
+      "name": "AIM-9D",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9d_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9e",
+      "name": "AIM-9E",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9e_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9g",
+      "name": "AIM-9G",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9g_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9h",
+      "name": "AIM-9H",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9h_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9j",
+      "name": "AIM-9J",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9j_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9l",
+      "name": "AIM-9L",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9l_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9l-i",
+      "name": "AIM-9L/I",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9l_i_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9l-i-1",
+      "name": "AIM-9L/I-1",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9l_i_1_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9m",
+      "name": "AIM-9M",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9m_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9n",
+      "name": "AIM-9N",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9n_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9p",
+      "name": "AIM-9P",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9p_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aim-9p-4",
+      "name": "AIM-9P-4",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim9p4_sidewinder",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-aspide-1a",
+      "name": "Aspide-1A",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "Italy",
+      "gameKey": "it_aspide_1a",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-atas",
+      "name": "ATAS",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_aim92_stinger",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-derby",
+      "name": "Derby",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "Israel",
+      "gameKey": "il_derby",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-fakour-90",
+      "name": "Fakour-90",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "ir_fakour_90",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-fireflash",
+      "name": "Fireflash",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Britain",
+      "gameKey": "uk_fireflash",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-firestreak",
+      "name": "Firestreak",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "Britain",
+      "gameKey": "uk_firestreak",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-fl-64-79",
+      "name": "FL 64/79",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "sws_flz_lwf_ll_64",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-flz-lwf-63",
+      "name": "Flz Lwf 63",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "sws_flz_lwf_63",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-flz-lwf-63-80",
+      "name": "Flz Lwf 63/80",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "sws_flz_lwf_63_80",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-flz-lwf-63-90",
+      "name": "Flz Lwf 63/90",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "sws_flz_lwf_63_90",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-flz-lwf-ll-63-75",
+      "name": "Flz Lwf LL 63/75",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "sws_flz_lwf_63_75",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-flz-lwl-ll-97-amraam",
+      "name": "Flz Lwl LL 97 AMRAAM",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_aim_120b_switzerland",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-flz-lwl-ll-97-amraam-120c-5",
+      "name": "Flz Lwl LL 97 AMRAAM 120C-5",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_aim_120c_5_switzerland",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-maa-1",
+      "name": "MAA-1",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Brazil",
+      "gameKey": "br_maa_1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-matra-r511",
+      "name": "Matra R511",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_r_511_matra",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-matra-r530",
+      "name": "Matra R530",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_r_530_matra_radar",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-matra-r530e",
+      "name": "Matra R530E",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_r_530_matra_ir",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-matra-r550-magic-1",
+      "name": "Matra R550 Magic 1",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "France",
+      "gameKey": "fr_r_550_magic",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-matra-r550-magic-2",
+      "name": "Matra R550 Magic 2",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "France",
+      "gameKey": "fr_r_550_magic_2",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-matra-super-530d",
+      "name": "Matra Super 530D",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "France",
+      "gameKey": "fr_matra_super_530d",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-matra-super-530f",
+      "name": "Matra Super 530F",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_matra_super_530f",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-mica-em",
+      "name": "MICA-EM",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "France",
+      "gameKey": "fr_mica_em",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-mistral",
+      "name": "Mistral",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "—",
+      "gameKey": "atam_mistral",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-11",
+      "name": "PL-11",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "China",
+      "gameKey": "cn_pl11",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-12",
+      "name": "PL-12",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "China",
+      "gameKey": "cn_pl12",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-12a",
+      "name": "PL-12A",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "China",
+      "gameKey": "cn_pl12a",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-15",
+      "name": "PL-15",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "China",
+      "gameKey": "cn_pl15",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-2",
+      "name": "PL-2",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_pl2",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-5b",
+      "name": "PL-5B",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_pl5b",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-5c",
+      "name": "PL-5C",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_pl5c",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-5eii",
+      "name": "PL-5EII",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_pl5e2",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-7",
+      "name": "PL-7",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_pl7",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-8",
+      "name": "PL-8",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_pl8",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-pl-8b",
+      "name": "PL-8B",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "China",
+      "gameKey": "cn_pl8b",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-python-3",
+      "name": "Python 3",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Israel",
+      "gameKey": "il_pyton_3",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-python-4",
+      "name": "Python 4",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Israel",
+      "gameKey": "il_pyton_4",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-13m",
+      "name": "R-13M",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_r_13m",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-13m1",
+      "name": "R-13M1",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_r_13m1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-23r",
+      "name": "R-23R",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USSR",
+      "gameKey": "su_r_23r",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-23t",
+      "name": "R-23T",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_23t",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-24r",
+      "name": "R-24R",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USSR",
+      "gameKey": "su_r_24r",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-24t",
+      "name": "R-24T",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_24t",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-27er",
+      "name": "R-27ER",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USSR",
+      "gameKey": "su_r_27er",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-27er1",
+      "name": "R-27ER1",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USSR",
+      "gameKey": "su_r_27er1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-27et",
+      "name": "R-27ET",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_27et",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-27et1",
+      "name": "R-27ET1",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_27et1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-27r",
+      "name": "R-27R",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USSR",
+      "gameKey": "su_r_27r",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-27r1",
+      "name": "R-27R1",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USSR",
+      "gameKey": "su_r_27r1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-27t",
+      "name": "R-27T",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_27t",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-27t1",
+      "name": "R-27T1",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_27t1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-3r",
+      "name": "R-3R",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USSR",
+      "gameKey": "su_r_3r",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-3s",
+      "name": "R-3S",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_r_3s",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-40rd",
+      "name": "R-40RD",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_r_40rd",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-40td",
+      "name": "R-40TD",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_r_40td",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-60",
+      "name": "R-60",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_60",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-60m",
+      "name": "R-60M",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_60m",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-60mk",
+      "name": "R-60MK",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_60mk",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-73",
+      "name": "R-73",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_73",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-73e",
+      "name": "R-73E",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_73e",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-77",
+      "name": "R-77",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "USSR",
+      "gameKey": "su_r_77",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-77-1",
+      "name": "R-77-1",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "USSR",
+      "gameKey": "su_r_77_1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-98mr",
+      "name": "R-98MR",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USSR",
+      "gameKey": "su_r_98mr",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-98mt",
+      "name": "R-98MT",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_r_98mt",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-r-darter",
+      "name": "R-Darter",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "r_darter",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-rb-74",
+      "name": "RB 74",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb74",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-rb-74-m",
+      "name": "RB 74(M)",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb74m",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-rb-99",
+      "name": "RB 99",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "Sweden",
+      "gameKey": "swd_rb99",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-rb24",
+      "name": "RB24",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb24",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-rb24j",
+      "name": "RB24J",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb24j",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-rb27",
+      "name": "RB27",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb27",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-rb28",
+      "name": "RB28",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb28",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-rb71-df",
+      "name": "RB71 (DF)",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb71",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-red-top",
+      "name": "Red Top",
+      "role": "Air-to-air",
+      "guidance": "Infrared",
+      "family": "Britain",
+      "gameKey": "uk_redtop",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-rvv-ae",
+      "name": "RVV-AE",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_rvv_ae",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-rvv-sd",
+      "name": "RVV-SD",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_rvv_sd",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-sd-10",
+      "name": "SD-10",
+      "role": "Air-to-air",
+      "guidance": "Active radar",
+      "family": "China",
+      "gameKey": "cn_sd10a",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-sedjeel",
+      "name": "Sedjeel",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "ir_sedjil",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-shafrir",
+      "name": "Shafrir",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Israel",
+      "gameKey": "il_shafrir_1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-shafrir-2",
+      "name": "Shafrir 2",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Israel",
+      "gameKey": "il_shafrir_2",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-skyflash",
+      "name": "Skyflash",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "Britain",
+      "gameKey": "uk_skyflash_aim_7",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-skyflash-df",
+      "name": "Skyflash (DF)",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "Britain",
+      "gameKey": "uk_skyflash_aim_7_dogfight",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-skyflash-supertemp",
+      "name": "Skyflash SuperTEMP",
+      "role": "Air-to-air",
+      "guidance": "Semi-active radar",
+      "family": "Britain",
+      "gameKey": "uk_skyflash_temp",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-sraam",
+      "name": "SRAAM",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Britain",
+      "gameKey": "uk_sraam",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-starstreak",
+      "name": "Starstreak",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_starstreak",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-ty-90",
+      "name": "TY-90",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_ty_90",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-air-x-4",
+      "name": "X-4",
+      "role": "Air-to-air",
+      "guidance": "Unclassified",
+      "family": "Germany",
+      "gameKey": "de_x4_ruhrstahl",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-9k127-vikhr",
+      "name": "9K127 Vikhr",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_9m127_1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-9m14m",
+      "name": "9M14M",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_9m14m_default",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-9-17-falanga",
+      "name": "9М17М Falanga",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_9m17m_default",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-114b",
+      "name": "AGM-114B",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_hellfire_agm_114_b",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-114c",
+      "name": "AGM-114C",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_hellfire_agm_114_c",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-114k",
+      "name": "AGM-114K",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_hellfire_agm_114_k",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-123-skipper",
+      "name": "AGM-123 Skipper",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_123",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-12b",
+      "name": "AGM-12B",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_12b_bullpup",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-12c",
+      "name": "AGM-12C",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_12c_bullpup",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-179-ir",
+      "name": "AGM-179 IR",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_179_mr_ir",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-179-sal",
+      "name": "AGM-179 SAL",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_179_mr_sal",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-65a",
+      "name": "AGM-65A",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_65a",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-65b",
+      "name": "AGM-65B",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_65b",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-65d",
+      "name": "AGM-65D",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_65d",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-65e",
+      "name": "AGM-65E",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_65e",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-65e2",
+      "name": "AGM-65E2",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_65e2",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-65f",
+      "name": "AGM-65F",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_65f",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-65g",
+      "name": "AGM-65G",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_65g",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-65h",
+      "name": "AGM-65H",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_65h",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-65l",
+      "name": "AGM-65L",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_65l",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agm-84h",
+      "name": "AGM-84H",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_84h_slam_er",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agr-20a",
+      "name": "AGR-20A",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_apkws_m151",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-agr-20b",
+      "name": "AGR-20B",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_apkws_m282",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-aj-168",
+      "name": "AJ.168",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_aj_168",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-akd-10",
+      "name": "AKD-10",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_akd_10",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-akd-9",
+      "name": "AKD-9",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_akd_9",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-as-20-nord",
+      "name": "AS-20 Nord",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_as20",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-as-30-nord",
+      "name": "AS-30 Nord",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_as30",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-as-30l-nord",
+      "name": "AS-30L Nord",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_as30l",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-as-11",
+      "name": "AS.11",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_ss_11",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-as-12",
+      "name": "AS.12",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_ss_12",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-ba-11a",
+      "name": "BA-11A",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_ba_11",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-ba-9",
+      "name": "BA-9",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_ba_9",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-bgm-71c",
+      "name": "BGM-71C",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_bgm_71_tow_heli",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-bgm-71d",
+      "name": "BGM-71D",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_bgm_71_tow2_heli",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-brimstone-sal",
+      "name": "Brimstone (SAL)",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Britain",
+      "gameKey": "uk_brimstone_dm",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-brm1",
+      "name": "BRM1",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_fire_snake_90a_brm1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-cirit",
+      "name": "CIRIT",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Türkiye",
+      "gameKey": "tr_cirit_mpw_missile",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-cm-502kg",
+      "name": "CM-502KG",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_cm_502kg_he_wo_mitl",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-cm-502kg-mitl",
+      "name": "CM-502KG (MITL)",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_cm_502kg_he",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-delilah",
+      "name": "Delilah",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Israel",
+      "gameKey": "is_delilah",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-delilah-arm",
+      "name": "Delilah (ARM)",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Israel",
+      "gameKey": "is_delilah_arm",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-delilah-ir",
+      "name": "Delilah (IR)",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Israel",
+      "gameKey": "is_delilah_ir",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-e-24-a1",
+      "name": "E-24-A1",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "rs_e_24_a1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-flz-lwf-lb-66",
+      "name": "Flz Lwf LB 66",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_as30_switzerland",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-flz-lwf-lb-82",
+      "name": "Flz Lwf LB 82",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "sws_flz_lwf_lb_82",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-fs-70a",
+      "name": "FS 70A",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_fire_snake_70a",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-fz275",
+      "name": "FZ275",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_fz275_lgr",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-gatr",
+      "name": "GATR",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Israel",
+      "gameKey": "il_gatr",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-grom",
+      "name": "GROM",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "rs_grom",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-grom-1",
+      "name": "Grom-1",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_grom_1",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-grom-b",
+      "name": "GROM-B",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "rs_grom_b",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-hj-8a",
+      "name": "HJ-8A",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_hj_8a",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-hj-8c",
+      "name": "HJ-8C",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_hj_8c",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-hj-8e",
+      "name": "HJ-8E",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_hj_8e",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-hj-8h",
+      "name": "HJ-8H",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_hj_8h",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-hj-8l",
+      "name": "HJ-8L",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_hj_8l",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-hj-9",
+      "name": "HJ-9",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_hj_9",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-hot-1",
+      "name": "HOT-1",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Europe",
+      "gameKey": "euro_hot",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-hot-2",
+      "name": "HOT-2",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Europe",
+      "gameKey": "euro_hot2",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-hot-3",
+      "name": "HOT-3",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Europe",
+      "gameKey": "euro_hot3",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kd-88",
+      "name": "KD-88",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "ch_kd_88_missile_tv",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kd-88a",
+      "name": "KD-88A",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "ch_kd_88_missile_ir",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-23m",
+      "name": "Kh-23M",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_23m",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-25",
+      "name": "Kh-25",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_25",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-25ml",
+      "name": "Kh-25ML",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_25ml",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-25mr",
+      "name": "Kh-25MR",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_25mr",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-29l",
+      "name": "Kh-29L",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_29l",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-29t",
+      "name": "Kh-29T",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_29t",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-29td",
+      "name": "Kh-29TD",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_29td",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-29te",
+      "name": "Kh-29TE",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_29te",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-38ml",
+      "name": "Kh-38ML",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_38ml",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-38mle",
+      "name": "Kh-38MLE",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_38mle",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-38mt",
+      "name": "Kh-38MT",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_38mt",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-38mte",
+      "name": "Kh-38MTE",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_38mte",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-59",
+      "name": "Kh-59",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_59",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-59m",
+      "name": "Kh-59M",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_59m",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-59me",
+      "name": "Kh-59ME",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_59me",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-59mk",
+      "name": "Kh-59MK",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_59mk",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-59mke",
+      "name": "Kh-59MKE",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_59mke",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kh-66",
+      "name": "Kh-66",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_66",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-ki-148-i-go-1b",
+      "name": "Ki-148 I-Go 1B",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Japan",
+      "gameKey": "jp_ki_148_i_go_1b",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-kosava-3-tm",
+      "name": "Kosava 3 TM",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "rs_kosava_3_tm",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-l-umtas",
+      "name": "L-UMTAS",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Türkiye",
+      "gameKey": "tr_l_umtas_missile",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-lmur",
+      "name": "LMUR",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_lmur_wo_mitl",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-lmur-mitl",
+      "name": "LMUR (MITL)",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_lmur",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-m-16d",
+      "name": "M-16D",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "rs_salgr_m_16d",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-martlet",
+      "name": "Martlet",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Britain",
+      "gameKey": "uk_martlet",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-pars-3-lr",
+      "name": "PARS 3 LR",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Europe",
+      "gameKey": "euro_atgw3",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-pescador",
+      "name": "Pescador",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "ar_pescador",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-rb-52-a",
+      "name": "RB 52 A",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb52",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-rb-53",
+      "name": "RB 53",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb53",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-rb-55b",
+      "name": "RB 55B",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb55b",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-rb-55c",
+      "name": "RB 55C",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb55c",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-rb-75",
+      "name": "RB 75",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb75",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-rb-75t",
+      "name": "RB 75T",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb75t",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-rb05a",
+      "name": "Rb05A",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb_05a",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-s-25l",
+      "name": "S-25L",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_s_25l_rocket",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-s-25ld",
+      "name": "S-25LD",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_s_25ld",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-spike-er",
+      "name": "Spike ER",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "spike_er_default",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-spike-er-mitl",
+      "name": "Spike ER (MITL)",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "spike_er",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-spike-nlos",
+      "name": "Spike NLOS",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "spike_nlos_default",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-spike-nlos-mitl",
+      "name": "Spike NLOS (MITL)",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "spike_nlos",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-trigat-lr",
+      "name": "TRIGAT-LR",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Europe",
+      "gameKey": "euro_trigat_lr",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-vrvz-240",
+      "name": "VRVZ-240",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "rs_vrvz_240",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-zt-6-mokopa",
+      "name": "ZT-6 Mokopa",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "zt_6_mokopa",
+      "origin": "Game data"
+    },
+    {
+      "id": "air-to-ground-zt3a2-ingwe",
+      "name": "ZT3A2 Ingwe",
+      "role": "Air-to-ground",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "sa_zt_35_ingwe",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-122",
+      "name": "AGM-122",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_122",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45a-1",
+      "name": "AGM-45A-1",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45a_1",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45a-10",
+      "name": "AGM-45A-10",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45a_10",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45a-2",
+      "name": "AGM-45A-2",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45a_2",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45a-3b",
+      "name": "AGM-45A-3B",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45a_3b",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45a-4",
+      "name": "AGM-45A-4",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45a_4",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45a-6",
+      "name": "AGM-45A-6",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45a_6",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45a-7",
+      "name": "AGM-45A-7",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45a_7",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45a-9",
+      "name": "AGM-45A-9",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45a_9",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45b-1",
+      "name": "AGM-45B-1",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45b_1",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45b-10",
+      "name": "AGM-45B-10",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45b_10",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45b-2",
+      "name": "AGM-45B-2",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45b_2",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45b-3b",
+      "name": "AGM-45B-3B",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45b_3b",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45b-4",
+      "name": "AGM-45B-4",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45b_4",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45b-6",
+      "name": "AGM-45B-6",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45b_6",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45b-7",
+      "name": "AGM-45B-7",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45b_7",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-45b-9",
+      "name": "AGM-45B-9",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_45b_9",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-88a",
+      "name": "AGM-88A",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_88a",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-88c",
+      "name": "AGM-88C",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_88c",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-agm-88g",
+      "name": "AGM-88G",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USA",
+      "gameKey": "us_agm_88g",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-alarm",
+      "name": "ALARM",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "Britain",
+      "gameKey": "uk_alarm",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-as-37-armat",
+      "name": "AS-37 ARMAT",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "France",
+      "gameKey": "fr_as37_armat",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-as-37-c",
+      "name": "AS-37 C",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "France",
+      "gameKey": "fr_as37_c_band",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-as-37-l",
+      "name": "AS-37 L",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "France",
+      "gameKey": "fr_as37_l_band",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-as-37-s",
+      "name": "AS-37 S",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "France",
+      "gameKey": "fr_as37_s_band",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-cm-102",
+      "name": "CM-102",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "China",
+      "gameKey": "cn_cm_102",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-25mp",
+      "name": "Kh-25MP",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_25mp",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-25mpu",
+      "name": "Kh-25MPU",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_25mpu",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-27ps",
+      "name": "Kh-27PS",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_27ps",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-31p-l-111",
+      "name": "Kh-31P L-111",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_31p_l_111",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-31p-l-112",
+      "name": "Kh-31P L-112",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_31p_l_112",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-31p-l-113",
+      "name": "Kh-31P L-113",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_31p_l_113",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-31pd",
+      "name": "Kh-31PD",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_31pd",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-58u-a",
+      "name": "Kh-58U A'",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_58u_a_band",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-58u-b",
+      "name": "Kh-58U B",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_58u_b_band",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-58u-c",
+      "name": "Kh-58U C",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_58u_c_band",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-58ush",
+      "name": "Kh-58USh",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_58ush",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-58ushk",
+      "name": "Kh-58UShK",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_58ushk",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-kh-58ushke",
+      "name": "Kh-58UShKE",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "USSR",
+      "gameKey": "su_kh_58ushke",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-ld-10",
+      "name": "LD-10",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "China",
+      "gameKey": "cn_ld10",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-yj-91-l111",
+      "name": "YJ-91 L111",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "China",
+      "gameKey": "cn_yj91_l_111",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-yj-91-l112",
+      "name": "YJ-91 L112",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "China",
+      "gameKey": "cn_yj91_l_112",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-yj-91-l113",
+      "name": "YJ-91 L113",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "China",
+      "gameKey": "cn_yj91_l_113",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-radiation-yj-91a",
+      "name": "YJ-91A",
+      "role": "Anti-radiation",
+      "guidance": "Passive radar",
+      "family": "China",
+      "gameKey": "cn_yj91a",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-agm-119a-penguin",
+      "name": "AGM-119A Penguin",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_119a_penguin",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-agm-84d",
+      "name": "AGM-84D",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_agm_84d",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-am39",
+      "name": "AM39",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "fr_exocet_am39_block_2",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-as-34",
+      "name": "AS.34",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "gr_as34_kormoran",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-as-34-ii",
+      "name": "AS.34 II",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "—",
+      "gameKey": "gr_as34_kormoran_mk_2",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-asm-1",
+      "name": "ASM-1",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "Japan",
+      "gameKey": "jp_asm1",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-asm-2",
+      "name": "ASM-2",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "Japan",
+      "gameKey": "jp_asm2",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-asm-3",
+      "name": "ASM-3",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "Japan",
+      "gameKey": "jp_asm3",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-kh-31a",
+      "name": "Kh-31A",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_31a",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-kh-31ad",
+      "name": "Kh-31AD",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_31ad",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-kh-35u",
+      "name": "Kh-35U",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_35u",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-kh-35ue",
+      "name": "Kh-35UE",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_kh_35ue",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-mbda-sea-eagle",
+      "name": "MBDA Sea Eagle",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "Britain",
+      "gameKey": "uk_sea_eagle",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-nettuno",
+      "name": "Nettuno",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "Italy",
+      "gameKey": "weapons/rocket_nettuno_mk1_naval_rocket_launcher/short",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-ship-rb-15f",
+      "name": "RB 15F",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "Sweden",
+      "gameKey": "swd_rb_15f",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-yj-81-k",
+      "name": "YJ-81(k)",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_yj_81k",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-yj-83k",
+      "name": "YJ-83K",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "ch_yj_83k_missile",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-ship-yj-91",
+      "name": "YJ-91",
+      "role": "Anti-ship",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_yj91as",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-tank-9m112",
+      "name": "9M112",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "125mm_9m_112",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m114",
+      "name": "9M114",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "130mm_9m114",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m115m",
+      "name": "9M115M",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "125mm_9M115m",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m117",
+      "name": "9M117",
+      "role": "Anti-tank",
+      "guidance": "Laser beam",
+      "family": "USSR",
+      "gameKey": "100mm_9m_117",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m117m1",
+      "name": "9M117M1",
+      "role": "Anti-tank",
+      "guidance": "Laser beam",
+      "family": "USSR",
+      "gameKey": "100mm_9m_117m1",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m119",
+      "name": "9M119",
+      "role": "Anti-tank",
+      "guidance": "Laser beam",
+      "family": "USSR",
+      "gameKey": "125mm_9m_119",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m119m1",
+      "name": "9M119M1",
+      "role": "Anti-tank",
+      "guidance": "Laser beam",
+      "family": "USSR",
+      "gameKey": "125mm_9m_119m1",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m120",
+      "name": "9M120",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "130mm_9m120",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m120-1",
+      "name": "9M120-1",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "130mm_9m120_1",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m120-1f",
+      "name": "9M120-1F",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "130mm_9m120_1f",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m120f-1",
+      "name": "9M120F-1",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "130mm_9m120f_1",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m123",
+      "name": "9M123",
+      "role": "Anti-tank",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "152mm_9m123",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m123f",
+      "name": "9M123F",
+      "role": "Anti-tank",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "152mm_9m123f",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m133",
+      "name": "9M133",
+      "role": "Anti-tank",
+      "guidance": "Laser beam",
+      "family": "USSR",
+      "gameKey": "152mm_9m133",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m133fm-3",
+      "name": "9M133FM-3",
+      "role": "Anti-tank",
+      "guidance": "Laser beam",
+      "family": "USSR",
+      "gameKey": "152mm_9m133fm_3",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m133fm3",
+      "name": "9M133FM3",
+      "role": "Anti-tank",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_9m133fm3_kornet",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-tank-9m133m-2",
+      "name": "9M133M-2",
+      "role": "Anti-tank",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "su_9m133_kornet",
+      "origin": "Game data"
+    },
+    {
+      "id": "anti-tank-9m133m6",
+      "name": "9M133M6",
+      "role": "Anti-tank",
+      "guidance": "Laser beam",
+      "family": "USSR",
+      "gameKey": "152mm_9m133m6",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9m14m",
+      "name": "9M14M",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "125mm_9M14",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-9-113",
+      "name": "9М113",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "125mm_9M113",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-akeron-mp",
+      "name": "Akeron MP",
+      "role": "Anti-tank",
+      "guidance": "Unclassified",
+      "family": "France",
+      "gameKey": "weapons/140mm_akeron_mp_rocket_launchr_user_cannon/short",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-bae-swingfire",
+      "name": "BAe Swingfire",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "Britain",
+      "gameKey": "weapons/170mm_bae_swingfire_rocket_launcher/short",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-hj-73",
+      "name": "HJ-73",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "China",
+      "gameKey": "125mm_hj_73",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-hj-73e",
+      "name": "HJ-73E",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "China",
+      "gameKey": "125mm_hj_73e",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-hot-2",
+      "name": "HOT-2",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "Europe",
+      "gameKey": "150mm_k3s_hot_2",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-milan",
+      "name": "MILAN",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "Europe",
+      "gameKey": "103_milan",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-milan-2",
+      "name": "MILAN 2",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "Europe",
+      "gameKey": "115_milan_2",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-spike-lr-ii",
+      "name": "Spike-LR II",
+      "role": "Anti-tank",
+      "guidance": "Imaging infrared",
+      "family": "Israel",
+      "gameKey": "110mm_spike_lr2",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-spike-mr",
+      "name": "Spike-MR",
+      "role": "Anti-tank",
+      "guidance": "Imaging infrared",
+      "family": "Israel",
+      "gameKey": "110mm_spike_mr",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-spike-sr4",
+      "name": "Spike-SR4",
+      "role": "Anti-tank",
+      "guidance": "Imaging infrared",
+      "family": "Israel",
+      "gameKey": "110mm_spike_sr",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-spike-sr4me",
+      "name": "Spike-SR4ME",
+      "role": "Anti-tank",
+      "guidance": "Imaging infrared",
+      "family": "Israel",
+      "gameKey": "110mm_spike_srme",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-tow-2",
+      "name": "TOW-2",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USA",
+      "gameKey": "152mm_tow_2",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-tow-2a",
+      "name": "TOW-2A",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USA",
+      "gameKey": "152mm_tow_2a",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-tow-2b",
+      "name": "TOW-2B",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USA",
+      "gameKey": "127mm_tow_2b",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "anti-tank-tow-2n",
+      "name": "TOW-2N",
+      "role": "Anti-tank",
+      "guidance": "Command",
+      "family": "USA",
+      "gameKey": "152mm_tow_2n",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-5v55r",
+      "name": "5V55R",
+      "role": "Surface-to-air",
+      "guidance": "Unclassified",
+      "family": "USSR",
+      "gameKey": "508mm_5v55r",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9m311",
+      "name": "9M311",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "152mm_zur_9m311",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9m311-1m",
+      "name": "9M311-1M",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "152mm_zur_9m311_1m",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9m317ma",
+      "name": "9M317MA",
+      "role": "Surface-to-air",
+      "guidance": "Active radar",
+      "family": "USSR",
+      "gameKey": "360mm_9m317ma",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9m33",
+      "name": "9M33",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "209mm_9m33",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9m331",
+      "name": "9M331",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "239mm_9m331",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9m336m1",
+      "name": "9M336M1",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "su_9M336M",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9m33m3",
+      "name": "9M33M3",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "USSR",
+      "gameKey": "209mm_9m33m3",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9m37m",
+      "name": "9M37M",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "120mm_9m37m",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9m38",
+      "name": "9M38",
+      "role": "Surface-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USSR",
+      "gameKey": "400mm_9m38",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9m38m1",
+      "name": "9M38M1",
+      "role": "Surface-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USSR",
+      "gameKey": "400mm_9m38m1",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9-342",
+      "name": "9М342",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "72mm_9m342",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-9-39",
+      "name": "9М39",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "USSR",
+      "gameKey": "72mm_9m39",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-aim-120c-7",
+      "name": "AIM-120C-7",
+      "role": "Surface-to-air",
+      "guidance": "Active radar",
+      "family": "USA",
+      "gameKey": "us_aim_120c_7_sam",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-aim-9x-block-ii",
+      "name": "AIM-9X Block II",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "us_aim_9x_block_2",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-aster-30",
+      "name": "Aster-30",
+      "role": "Surface-to-air",
+      "guidance": "Active radar",
+      "family": "Europe",
+      "gameKey": "380mm_aster_30",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-bolide",
+      "name": "BOLIDE",
+      "role": "Surface-to-air",
+      "guidance": "Laser beam",
+      "family": "Sweden",
+      "gameKey": "105mm_bolide",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-camm",
+      "name": "CAMM",
+      "role": "Surface-to-air",
+      "guidance": "Active radar",
+      "family": "Britain",
+      "gameKey": "166mm_camm",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-camm-er",
+      "name": "CAMM-ER",
+      "role": "Surface-to-air",
+      "guidance": "Active radar",
+      "family": "Britain",
+      "gameKey": "166mm_camm_er",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-fb-10",
+      "name": "FB-10",
+      "role": "Surface-to-air",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "fb10_rocket",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-fb-10a",
+      "name": "FB-10A",
+      "role": "Surface-to-air",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "fb10a_rocket",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-fk-2000",
+      "name": "FK-2000",
+      "role": "Surface-to-air",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "fk_2000_rocket",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-hhq-10",
+      "name": "HHQ-10",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "China",
+      "gameKey": "cn_hhq_10",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-hhq-16",
+      "name": "HHQ-16",
+      "role": "Surface-to-air",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_hhq_16",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-hhq-9",
+      "name": "HHQ-9",
+      "role": "Surface-to-air",
+      "guidance": "Unclassified",
+      "family": "China",
+      "gameKey": "cn_hhq_9",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-iris-t-slm",
+      "name": "IRIS-T SLM",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "Germany",
+      "gameKey": "weapons/us_iris_t_sl/short",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-mim-104b",
+      "name": "MIM-104B",
+      "role": "Surface-to-air",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "410mm_mim104b",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-mim-146",
+      "name": "MIM-146",
+      "role": "Surface-to-air",
+      "guidance": "Laser beam",
+      "family": "USA",
+      "gameKey": "152mm_mim146",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-mim-23a",
+      "name": "MIM-23A",
+      "role": "Surface-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "us_mim_23a",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-mim-23b",
+      "name": "MIM-23B",
+      "role": "Surface-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "us_mim_23b",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-mim-72a",
+      "name": "MIM-72A",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "127mm_mim72a",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-mim-72c",
+      "name": "MIM-72C",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "127mm_mim72c",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-mim-72e",
+      "name": "MIM-72E",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "127mm_mim72e",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-mim-72g",
+      "name": "MIM-72G",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "USA",
+      "gameKey": "127mm_mim72g",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-mistral",
+      "name": "Mistral",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "France",
+      "gameKey": "atam_mistral_sam",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-rapier-mk-1",
+      "name": "Rapier Mk.1",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "Britain",
+      "gameKey": "130mm_rapier_mk1",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-rapier-mk-1e",
+      "name": "Rapier Mk.1E",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "Britain",
+      "gameKey": "130mm_rapier_mk1e",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-rapier-mk-2",
+      "name": "Rapier Mk.2",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "Britain",
+      "gameKey": "130mm_rapier_mk2",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-rim-116c-ram",
+      "name": "RIM-116C RAM",
+      "role": "Surface-to-air",
+      "guidance": "Unclassified",
+      "family": "USA",
+      "gameKey": "us_rim_116c",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-rim-24a",
+      "name": "RIM-24A",
+      "role": "Surface-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "rim_24",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-rim-24b",
+      "name": "RIM-24B",
+      "role": "Surface-to-air",
+      "guidance": "Semi-active radar",
+      "family": "USA",
+      "gameKey": "rim_24b",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-roland-1",
+      "name": "Roland 1",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "France",
+      "gameKey": "163mm_roland_1",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-roland-2",
+      "name": "Roland 2",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "France",
+      "gameKey": "163mm_roland_2",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-roland-3",
+      "name": "Roland 3",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "France",
+      "gameKey": "163mm_roland_3",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-starstreak-hvm",
+      "name": "Starstreak HVM",
+      "role": "Surface-to-air",
+      "guidance": "Laser beam",
+      "family": "Britain",
+      "gameKey": "130mm_starstreak_hvm",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-tc-1l",
+      "name": "TC-1L",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "China",
+      "gameKey": "127mm_tc_1l",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-type-81c",
+      "name": "Type 81C",
+      "role": "Surface-to-air",
+      "guidance": "Infrared",
+      "family": "Japan",
+      "gameKey": "160mm_sam_1c",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-type-81c-arh",
+      "name": "Type 81C ARH",
+      "role": "Surface-to-air",
+      "guidance": "Active radar",
+      "family": "Japan",
+      "gameKey": "160mm_sam_arh_1c",
+      "origin": "Game data + reviewed classification"
+    },
+    {
+      "id": "surface-to-air-vt1",
+      "name": "VT1",
+      "role": "Surface-to-air",
+      "guidance": "Command",
+      "family": "France",
+      "gameKey": "165mm_vt_1",
+      "origin": "Game data + reviewed classification"
+    }
+  ]
+}

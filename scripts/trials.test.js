@@ -1,0 +1,68 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { bestObserved, contextKey, sampleTrials, summarize, validateTrials, wilson } from '../site/assets/trials.js';
+
+const catalog = JSON.parse(await readFile(new URL('../site/data/catalog.json', import.meta.url)));
+const template = JSON.parse(await readFile(new URL('../site/data/trial-template.json', import.meta.url)));
+const known = new Set(catalog.missiles.map(missile => missile.id));
+const example = template.trials[0];
+
+test('catalog has unique IDs and named variants across all listed roles', () => {
+  assert.match(catalog.patch, /^\d+\.\d+\.\d+\.\d+$/);
+  assert.match(catalog.commit, /^[a-f0-9]{40}$/);
+  assert.equal(known.size, catalog.missiles.length);
+  assert.equal(new Set(catalog.missiles.map(item => item.role)).size, catalog.roles.length);
+  assert.ok(catalog.missiles.length > 150);
+  for (const role of catalog.roles) {
+    assert.ok(catalog.missiles.filter(item => item.role === role).length >= 2);
+  }
+  assert.ok(known.has('surface-to-air-aster-30'));
+  assert.ok(known.has('air-to-air-r-98mr'));
+});
+
+test('accepts the downloadable template and rejects invalid import records', () => {
+  assert.deepEqual(validateTrials(template, known), template.trials);
+  assert.deepEqual(validateTrials({ schema: 1, trials: [] }, known), []);
+  for (const [field, value] of [['hit', 'true'], ['missile', 'invented'], ['patch', 'December'], ['altitude', 5000], ['target', ' ']]) {
+    assert.throws(() => validateTrials({ schema: 1, trials: [{ ...example, [field]: value }] }, known));
+  }
+  assert.throws(() => validateTrials({ schema: 1, trials: [null] }, known));
+});
+
+test('95 percent intervals cover all-miss, all-hit and mixed trials', () => {
+  assert.equal(wilson(0, 0), null);
+  assert.equal(wilson(2, 1), null);
+  assert.equal(wilson(.5, 1), null);
+  const none = wilson(0, 5);
+  const every = wilson(5, 5);
+  const mixed = wilson(5, 10);
+  assert.equal(none.lower, 0);
+  assert.equal(every.upper, 1);
+  assert.ok(Math.abs(none.upper + every.lower - 1) < 1e-12);
+  assert.ok(Math.abs(mixed.lower - 0.23659309) < 1e-7);
+  assert.ok(Math.abs(mixed.upper - 0.76340691) < 1e-7);
+});
+
+test('groups by every test condition and excludes low sample sizes', () => {
+  const high = { ...example, speed: 'High' };
+  const miss = { ...example, hit: false };
+  assert.deepEqual(summarize([]), []);
+  assert.equal(bestObserved(summarize([high])), undefined);
+  const rows = summarize([high, ...Array(4).fill(example), miss]);
+  assert.equal(rows.length, 2);
+  assert.equal(bestObserved(rows).hits, 4);
+  assert.equal(bestObserved(rows).total, 5);
+  for (const [field, value] of [['patch', '1.2.3.4'], ['mode', 'AB'], ['platform', 'Other'], ['target', 'Moved']]) {
+    const different = { ...example, [field]: value };
+    assert.notEqual(contextKey(example), contextKey(different));
+    assert.equal(summarize([example, different]).length, 2);
+  }
+});
+
+test('sample observations are reproducible and ready for the catalog patch', () => {
+  const sample = sampleTrials(catalog.patch, ['air-to-air-aim-9m', 'air-to-air-r-98mr']);
+  assert.ok(sample.length > 100);
+  assert.equal(new Set(sample.map(contextKey)).size, 1);
+  assert.equal(validateTrials({ schema: 1, trials: sample }, known).length, sample.length);
+});

@@ -1,0 +1,84 @@
+gameKey,role,guidance,family
+160mm_sam_1c,Surface-to-air,Infrared,Japan
+160mm_sam_arh_1c,Surface-to-air,Active radar,Japan
+239mm_9m331,Surface-to-air,Command,USSR
+209mm_9m33m3,Surface-to-air,Command,USSR
+163mm_roland_3,Surface-to-air,Command,France
+163mm_roland_2,Surface-to-air,Command,France
+163mm_roland_1,Surface-to-air,Command,France
+152mm_mim146,Surface-to-air,Laser beam,USA
+127mm_mim72a,Surface-to-air,Infrared,USA
+127mm_mim72c,Surface-to-air,Infrared,USA
+127mm_mim72g,Surface-to-air,Infrared,USA
+127mm_mim72e,Surface-to-air,Infrared,USA
+us_aim_9x_block_2,Surface-to-air,Infrared,USA
+us_aim_120c_7_sam,Surface-to-air,Active radar,USA
+127mm_tc_1l,Surface-to-air,Infrared,China
+360mm_9m317ma,Surface-to-air,Active radar,USSR
+380mm_aster_30,Surface-to-air,Active radar,Europe
+166mm_camm,Surface-to-air,Active radar,Britain
+166mm_camm_er,Surface-to-air,Active radar,Britain
+130mm_starstreak_hvm,Surface-to-air,Laser beam,Britain
+130mm_rapier_mk1,Surface-to-air,Command,Britain
+130mm_rapier_mk1e,Surface-to-air,Command,Britain
+130mm_rapier_mk2,Surface-to-air,Command,Britain
+120mm_9m37m,Surface-to-air,Infrared,USSR
+152mm_zur_9m311,Surface-to-air,Command,USSR
+152mm_zur_9m311_1m,Surface-to-air,Command,USSR
+105mm_bolide,Surface-to-air,Laser beam,Sweden
+weapons/us_iris_t_sl/short,Surface-to-air,Infrared,Germany
+165mm_vt_1,Surface-to-air,Command,France
+rim_24,Surface-to-air,Semi-active radar,USA
+rim_24b,Surface-to-air,Semi-active radar,USA
+cn_hhq_10,Surface-to-air,Infrared,China
+cn_hhq_9,Surface-to-air,Unclassified,China
+cn_hhq_16,Surface-to-air,Unclassified,China
+us_rim_116c,Surface-to-air,Unclassified,USA
+209mm_9m33,Surface-to-air,Command,USSR
+su_9M336M,Surface-to-air,Infrared,USSR
+72mm_9m39,Surface-to-air,Infrared,USSR
+72mm_9m342,Surface-to-air,Infrared,USSR
+fb10_rocket,Surface-to-air,Unclassified,China
+fb10a_rocket,Surface-to-air,Unclassified,China
+fk_2000_rocket,Surface-to-air,Unclassified,China
+400mm_9m38,Surface-to-air,Semi-active radar,USSR
+400mm_9m38m1,Surface-to-air,Semi-active radar,USSR
+508mm_5v55r,Surface-to-air,Unclassified,USSR
+410mm_mim104b,Surface-to-air,Unclassified,USA
+us_mim_23a,Surface-to-air,Semi-active radar,USA
+us_mim_23b,Surface-to-air,Semi-active radar,USA
+atam_mistral_sam,Surface-to-air,Infrared,France
+110mm_spike_mr,Anti-tank,Imaging infrared,Israel
+110mm_spike_lr2,Anti-tank,Imaging infrared,Israel
+152mm_9m133fm_3,Anti-tank,Laser beam,USSR
+152mm_9m133,Anti-tank,Laser beam,USSR
+152mm_9m123,Anti-tank,Unclassified,USSR
+152mm_9m123f,Anti-tank,Unclassified,USSR
+150mm_k3s_hot_2,Anti-tank,Command,Europe
+130mm_9m114,Anti-tank,Command,USSR
+130mm_9m120,Anti-tank,Command,USSR
+130mm_9m120_1,Anti-tank,Command,USSR
+130mm_9m120_1f,Anti-tank,Command,USSR
+130mm_9m120f_1,Anti-tank,Command,USSR
+100mm_9m_117,Anti-tank,Laser beam,USSR
+100mm_9m_117m1,Anti-tank,Laser beam,USSR
+152mm_tow_2,Anti-tank,Command,USA
+152mm_tow_2a,Anti-tank,Command,USA
+127mm_tow_2b,Anti-tank,Command,USA
+103_milan,Anti-tank,Command,Europe
+115_milan_2,Anti-tank,Command,Europe
+125mm_hj_73,Anti-tank,Command,China
+125mm_hj_73e,Anti-tank,Command,China
+125mm_9m_119m1,Anti-tank,Laser beam,USSR
+125mm_9m_112,Anti-tank,Command,USSR
+125mm_9m_119,Anti-tank,Laser beam,USSR
+125mm_9M14,Anti-tank,Command,USSR
+125mm_9M113,Anti-tank,Command,USSR
+152mm_9m133m6,Anti-tank,Laser beam,USSR
+125mm_9M115m,Anti-tank,Command,USSR
+152mm_tow_2n,Anti-tank,Command,USA
+110mm_spike_sr,Anti-tank,Imaging infrared,Israel
+110mm_spike_srme,Anti-tank,Imaging infrared,Israel
+weapons/170mm_bae_swingfire_rocket_launcher/short,Anti-tank,Command,Britain
+weapons/140mm_akeron_mp_rocket_launchr_user_cannon/short,Anti-tank,Unclassified,France
+weapons/rocket_nettuno_mk1_naval_rocket_launcher/short,Anti-ship,Unclassified,Italy

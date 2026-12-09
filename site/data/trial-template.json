@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "trials": [
+    {
+      "missile": "air-to-air-aim-9m",
+      "patch": "2.61.0.63",
+      "mode": "Custom battle",
+      "platform": "Example launcher vehicle",
+      "target": "Example fixed target setup",
+      "speed": "Medium",
+      "altitude": "Medium",
+      "angle": "Forward",
+      "distance": "Medium",
+      "countermeasures": "None",
+      "hit": true
+    }
+  ]
+}

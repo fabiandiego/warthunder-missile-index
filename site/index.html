@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101412">
+  <meta name="description" content="Compare War Thunder missile variants and explore controlled in-game test results.">
+  <title>Missile Index — War Thunder</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/style.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#overview" aria-label="Missile Index home"><span class="brand-mark" aria-hidden="true">⌖</span> Missile<span>Index</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#lab">Trial lab</a>
+        <a href="#sources">Data &amp; sources</a>
+      </nav>
+      <div class="top-patch"><span class="dot"></span><span id="top-patch">Game data</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div id="load-status" role="status">Loading the patch catalog…</div>
+    <section id="overview" class="view" hidden>
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> WAR THUNDER DATASET <span class="hero-date" id="hero-date"></span></div>
+          <h1>Missile <em>Index<span>.</span></em></h1>
+          <p>Compare guided weapons and explore the conditions behind successful launches in War Thunder.</p>
+          <div class="hero-actions"><a class="button primary" href="#catalog">Browse missiles <span aria-hidden="true">↓</span></a><a class="button secondary" href="#lab">Open trial lab <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="hero-marks" aria-hidden="true"><span>+</span><span>+</span><span>+</span></div>
+        <div class="hero-caption">WAR THUNDER / FAN PROJECT</div>
+      </div>
+
+      <div class="stats" aria-label="Catalog summary">
+        <div><small>CATALOG ENTRIES</small><strong id="total-count">—</strong><span>Named guided variants</span></div>
+        <div><small>MISSILE ROLES</small><strong id="role-count">—</strong><span>Air, ground and naval</span></div>
+        <div><small>AIR-TO-AIR</small><strong id="air-count">—</strong><span>Catalog entries</span></div>
+        <div><small>GAME PATCH</small><strong class="patch-value" id="patch-count">—</strong><span id="patch-date"></span></div>
+      </div>
+
+      <div class="overview-grid">
+        <section class="panel radar-panel" aria-labelledby="radar-title">
+          <div class="panel-head"><div><div class="eyebrow">DISPLAY EXAMPLE</div><h2 id="radar-title">Radar scope</h2></div><div class="segmented" id="radar-modes" aria-label="Radar display mode"><button type="button" aria-pressed="true" data-mode="search">SRC</button><button type="button" aria-pressed="false" data-mode="track">TRK</button></div></div>
+          <canvas id="radar-canvas" role="img" aria-label="Stylized game radar scope showing contacts by relative bearing and range"></canvas>
+          <div class="plot-footer"><span><i class="legend-dot"></i><span id="radar-description">Search mode · example contacts</span></span><span>ILLUSTRATIVE</span></div>
+        </section>
+
+        <section class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-head"><div><div class="eyebrow">CUSTOM BATTLE EXAMPLE</div><h2 id="chart-title">Scenario outcomes</h2></div><span class="status-chip">SAMPLE</span></div>
+          <div class="chart-toolbar"><div id="chart-key" class="chart-key"></div><label class="sr-only" for="chart-variable">Chart variable</label><select id="chart-variable"><option value="speed">Launch speed</option><option value="altitude">Launch altitude</option><option value="angle">Launch angle</option><option value="distance">Target distance</option><option value="countermeasures">Countermeasures</option></select></div>
+          <div id="overview-chart" class="overview-chart"></div>
+          <div class="plot-footer"><span>Illustrative hit rates</span><a href="#lab">Explore trial data <span aria-hidden="true">↗</span></a></div>
+        </section>
+      </div>
+
+      <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+        <div class="section-head">
+          <div><div class="eyebrow">PATCH CATALOG</div><h2 id="catalog-title">Missile library</h2><p>Choose up to three variants to compare.</p></div>
+          <button type="button" class="button secondary" id="open-comparison" disabled>Compare <span id="compare-count" class="count-pill">0</span></button>
+        </div>
+        <div id="category-tabs" class="category-tabs" aria-label="Filter by missile role"></div>
+        <div class="table-panel">
+          <div class="filter-row">
+            <label class="search-wrap"><span aria-hidden="true">⌕</span><span class="sr-only">Search missiles</span><input id="catalog-search" type="search" placeholder="Search variants, guidance, or family"></label>
+            <label><span class="sr-only">Filter by guidance</span><select id="guidance-filter"><option value="">All guidance</option></select></label>
+          </div>
+          <div class="table-scroll">
+            <table><thead><tr><th scope="col">Compare</th><th scope="col"><button id="sort-name" type="button">Variant <span aria-hidden="true">↑</span></button></th><th scope="col">Role</th><th scope="col">Guidance</th><th scope="col">Game-data family</th></tr></thead><tbody id="catalog-rows"></tbody></table>
+          </div>
+          <div class="pagination"><span id="page-status" aria-live="polite"></span><div><button id="prev-page" type="button" aria-label="Previous catalog page">←</button><button id="next-page" type="button" aria-label="Next catalog page">→</button></div></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="lab" class="view page-view" hidden>
+      <div class="section-head"><div><div class="eyebrow">CUSTOM BATTLE ANALYSIS</div><h1>Trial lab</h1><p>Compare recorded hits across launch conditions and target setups.</p></div><a class="button secondary" href="#catalog">Missile library <span aria-hidden="true">↗</span></a></div>
+      <div class="panel lab-controls">
+        <div class="lab-toolbar">
+          <label>Trial dataset<select id="dataset"><option value="observed">Imported trials</option><option value="sample">Illustrative sample</option></select></label>
+          <label>Missile variant<select id="trial-missile"></select></label>
+          <label>Test setup<select id="trial-context"></select></label>
+        </div>
+        <div class="import-row"><label class="button primary file-button">Import trial JSON<input id="import-file" type="file" accept=".json,application/json"></label><a id="download-template" href="./data/trial-template.json" download>Download template</a><button type="button" id="clear-log" class="text-button">Clear imported trials</button></div>
+        <p id="import-status" role="status" class="muted"></p>
+        <p class="muted compact">Trials are stored in this browser. Use consistent, platform-relative gameplay bands and change only the test variables you intend to compare.</p>
+      </div>
+      <section class="panel lab-results" aria-labelledby="observations-title">
+        <div class="panel-head"><div><div id="trial-eyebrow" class="eyebrow">IMPORTED OBSERVATIONS</div><h2 id="observations-title">Results by scenario</h2></div></div>
+        <div id="trial-summary"></div>
+        <div id="trial-results"></div>
+      </section>
+    </section>
+
+    <section id="sources" class="view page-view" hidden>
+      <div class="section-head"><div><div class="eyebrow">PROVENANCE &amp; METHOD</div><h1>Data &amp; sources</h1><p>Find the patch sources, catalog coverage, and trial rules.</p></div></div>
+      <div class="sources-grid">
+        <article class="panel prose"><h2>Patch snapshot</h2><p id="source-description"></p><ul><li><a id="official-source">Official War Thunder changelog ↗</a></li><li><a id="export-source">Pinned game-data export ↗</a></li><li><a href="./data/catalog.json">Download catalog JSON ↗</a></li></ul></article>
+        <article class="panel prose"><h2>Catalog coverage</h2><p>The catalog lists named variants found in the patch export. It can include event-only or unused assets, and coverage of ground and naval variants depends on the reviewed ammunition list. Game-data family describes a source label or identifier, so shared weapons may appear across several nations in game.</p><p>Unclassified entries have no reviewed guidance classification. Guidance labels describe the game catalog.</p></article>
+        <article class="panel prose"><h2>Comparing trials</h2><p>A setup groups trials by game patch, game mode, launcher platform, and target setup. Each scenario varies the recorded speed, altitude, angle, distance, and countermeasure bands. The table shows observed hit proportions and 95% Wilson score intervals. Among scenarios with at least five trials, the highlighted row has the highest lower bound.</p><p>Observations apply to the setup and bands tested. The sample dataset illustrates the charts with synthetic results.</p></article>
+        <article class="panel prose"><h2>Artwork &amp; affiliation</h2><p>The radar is an original diagram of a generic in-game display. The relative bearing and distance markers are diagram coordinates. The fighter artwork is an original generated illustration.</p><p>War Thunder is a trademark of Gaijin Entertainment. This is an independent fan project.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div><a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">⌖</span> Missile<span>Index</span></a><span>Independent War Thunder fan project</span></div><a href="#sources">Data &amp; methodology ↗</a></footer>
+  <div class="compare-dock" id="compare-dock" hidden><div id="selected-variants"></div><button class="button primary" id="dock-comparison" type="button">Compare variants <span aria-hidden="true">↗</span></button></div>
+  <dialog id="compare-dialog" aria-labelledby="compare-title"><div class="dialog-body"><div class="section-head"><div><div class="eyebrow">SIDE-BY-SIDE</div><h2 id="compare-title">Compare variants</h2></div><form method="dialog"><button class="dialog-close" aria-label="Close comparison">×</button></form></div><div id="compare-content"></div></div></dialog>
+</body>
+</html>
