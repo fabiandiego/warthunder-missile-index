@@ -218,7 +218,7 @@ export function drawSilhouette(canvas) {
 }
 
 /** Plot replay measurements on the selected pair of axes, with no flight model. */
-export function drawTelemetry(canvas, traces, axes, timeS, atTime, endTimeS) {
+export function drawTelemetry(canvas, traces, axes, timeS, atTime, endTimeS, referenceTimeS) {
   const target = surface(canvas);
   if (!target || !traces.length) return;
   const { ctx, width, height } = target;
@@ -257,7 +257,15 @@ export function drawTelemetry(canvas, traces, axes, timeS, atTime, endTimeS) {
     ctx.textAlign = 'center';
     ctx.fillText(label(maxX * fraction), horizontal, bottom + 16);
   }
-  if (xField === 'timeS') segment(ctx, px(timeS), top, px(timeS), bottom, '#91a393');
+  if (xField === 'timeS') {
+    segment(ctx, px(timeS), top, px(timeS), bottom, '#91a393');
+    if (referenceTimeS != null) {
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      segment(ctx, px(referenceTimeS), top, px(referenceTimeS), bottom, '#d6e0d6');
+      ctx.restore();
+    }
+  }
   for (const { samples, color } of traces) {
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
@@ -280,6 +288,12 @@ export function drawTelemetry(canvas, traces, axes, timeS, atTime, endTimeS) {
           ctx.fillRect(px(point[xField]) - 2, py(point[yField]) - 2, 4, 4);
         }
       }
+    }
+    const reference = atTime(samples, referenceTimeS);
+    if (Number.isFinite(reference?.[yField])) {
+      ctx.beginPath();
+      ctx.arc(px(reference[xField]), py(reference[yField]), 6.5, 0, Math.PI * 2);
+      ctx.stroke();
     }
     const point = atTime(samples, timeS);
     if (Number.isFinite(point?.[yField])) {

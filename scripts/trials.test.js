@@ -149,3 +149,24 @@ test('reads shared replay conditions and interpolates recorded SI measurements',
   raw.scenarios[0].traces[0].samples[1].timeS = 0;
   assert.throws(() => readTelemetry(raw, ids), /strictly increasing/);
 });
+
+test('exports a replay snapshot with signed changes and blank missing values', async () => {
+  const { readingChange, telemetryReadoutCsv } = await import('../site/assets/telemetry.js');
+  const traces = [{
+    variant: 'test',
+    name: 'Example "A"',
+    samples: [
+      { timeS: 0, distanceM: 0, altitudeM: 10, speedMps: 25, targetRangeM: 100 },
+      { timeS: 2, distanceM: 20, altitudeM: 10, speedMps: 18 },
+    ],
+  }];
+  assert.equal(readingChange(0, 0), 0);
+  assert.equal(readingChange(18, 25), -7);
+  assert.equal(readingChange(undefined, 100), undefined);
+  const options = { scenario: '=demo, one', source: 'illustrative_game_demo', traces, timeS: 2, referenceTimeS: 0 };
+  const [header, row] = telemetryReadoutCsv(options).split('\r\n');
+  assert.ok(header.includes('"downrange_m","reference_downrange_m","change_downrange_m"'));
+  assert.equal(row, `"illustrative_game_demo","'=demo, one","test","Example ""A""",2,0,20,0,20,10,10,0,18,25,-7,,100,`);
+  const later = telemetryReadoutCsv({ ...options, timeS: 3, referenceTimeS: null }).split('\r\n')[1];
+  assert.ok(later.endsWith(',3,,,,,,,,,,,,,'));
+});

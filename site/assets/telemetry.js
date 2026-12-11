@@ -8,6 +8,12 @@ export const conditionFields = [
 
 const sampleFields = ['timeS', 'distanceM', 'altitudeM', 'speedMps'];
 const finite = value => typeof value === 'number' && Number.isFinite(value);
+export const readingFields = [
+  ['distanceM', 'm', 'downrange_m'],
+  ['altitudeM', 'm', 'altitude_m'],
+  ['speedMps', 'm/s', 'speed_mps'],
+  ['targetRangeM', 'm', 'target_range_m'],
+];
 
 /** Validate replay traces in SI units. Distance is horizontal downrange from launch, and altitude uses the game's display datum. */
 export function readTelemetry(data, knownVariants) {
@@ -70,10 +76,42 @@ export function telemetryAt(samples, timeS) {
   const before = samples[left - 1];
   const fraction = (timeS - before.timeS) / (after.timeS - before.timeS);
   const point = { timeS };
-  for (const field of ['distanceM', 'altitudeM', 'speedMps', 'targetRangeM']) {
+  for (const [field] of readingFields) {
     if (finite(before[field]) && finite(after[field])) {
       point[field] = before[field] * (1 - fraction) + after[field] * fraction;
     }
   }
   return point;
+}
+
+/** Subtract two replay readings in the same SI units, preserving gaps in either reading. */
+export function readingChange(value, reference) {
+  if (!finite(value) || !finite(reference)) return undefined;
+  const difference = value - reference;
+  return finite(difference) ? difference : undefined;
+}
+
+function csvCell(value) {
+  if (value == null) return '';
+  if (typeof value !== 'string') return String(value);
+  // Keep imported names literal when the CSV is opened in a spreadsheet.
+  const literal = /^\s*[=+\-@]/u.test(value) ? `'${value}` : value;
+  return `"${literal.replaceAll('"', '""')}"`;
+}
+
+/** Export the visible traces at two replay times. Each column name identifies the SI unit. */
+export function telemetryReadoutCsv({ scenario, source, traces, timeS, referenceTimeS }) {
+  const rows = [[
+    'source', 'scenario', 'variant_id', 'variant_name', 'cursor_s', 'reference_s',
+    ...readingFields.flatMap(([, , header]) => [header, `reference_${header}`, `change_${header}`]),
+  ]];
+  for (const trace of traces) {
+    const current = telemetryAt(trace.samples, timeS);
+    const reference = telemetryAt(trace.samples, referenceTimeS);
+    rows.push([
+      source, scenario, trace.variant, trace.name, timeS, referenceTimeS,
+      ...readingFields.flatMap(([field]) => [current?.[field], reference?.[field], readingChange(current?.[field], reference?.[field])]),
+    ]);
+  }
+  return rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }

@@ -260,8 +260,12 @@ tr.is-selected td, tr.best td { background: #223328; }
 #telemetry-time { color: var(--green); font: 13px var(--mono); font-variant-numeric: tabular-nums; justify-self: end; }
 #telemetry-playhead { min-width: 0; width: 100%; accent-color: var(--green); }
 .telemetry-table { overflow-x: auto; }
+.telemetry-readout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 8px; }
+.telemetry-readout-actions button:last-child { margin-inline-start: auto; }
+#telemetry-reference { margin-bottom: 8px; }
 .telemetry-table th, .telemetry-table td { min-width: 80px; white-space: nowrap; padding: 8px; text-align: left; }
 .telemetry-table td { font-variant-numeric: tabular-nums; }
+.telemetry-change { display: block; padding-top: 3px; color: var(--muted); font: 11px var(--mono); }
 @media (max-width: 759px) {
   #comparison { padding-top: 16px; }
   .analysis-heading { flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }

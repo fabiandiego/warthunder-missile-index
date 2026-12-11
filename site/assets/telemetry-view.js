@@ -1,5 +1,5 @@
 import { drawTelemetry, seriesColors } from './graphics.js';
-import { conditionFields, readTelemetry, telemetryAt } from './telemetry.js';
+import { conditionFields, readTelemetry, readingChange, readingFields, telemetryAt, telemetryReadoutCsv } from './telemetry.js';
 
 const axesFor = {
   trajectory: [['distanceM', 'altitudeM'], 'Downrange (m) · Altitude (m)'],
@@ -35,6 +35,7 @@ const demo = [{
 
 const $ = id => document.getElementById(id);
 const formatter = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+const signedFormatter = new Intl.NumberFormat('en', { maximumFractionDigits: 2, signDisplay: 'exceptZero' });
 const measurement = (value, units) => value === undefined ? '—' : `${formatter.format(value)} ${units}`;
 
 export function setupTelemetry(lookup, selected) {
@@ -47,6 +48,8 @@ export function setupTelemetry(lookup, selected) {
   const playButton = $('telemetry-play');
   const legend = $('telemetry-legend');
   const graphButtons = panel.querySelectorAll('[data-telemetry-view]');
+  const referenceStatus = $('telemetry-reference');
+  const clearReference = $('telemetry-clear-pin');
   const colors = [...seriesColors, '#f2c079'];
   const visible = new Set();
   let imported = [];
@@ -56,6 +59,7 @@ export function setupTelemetry(lookup, selected) {
   let view = 'trajectory';
   let xToTime = null;
   let frame = 0;
+  let referenceTimeS = null;
 
   $('telemetry-condition-details').open = window.matchMedia('(min-width: 760px)').matches;
 
@@ -65,10 +69,21 @@ export function setupTelemetry(lookup, selected) {
     playButton.textContent = 'Play';
   }
 
+  function getVisibleTraces() {
+    return traces.filter(trace => visible.has(trace.variant));
+  }
+
+  function setReferenceTime(time) {
+    referenceTimeS = time;
+    clearReference.hidden = time == null;
+    referenceStatus.hidden = time == null;
+    referenceStatus.textContent = time == null ? '' : `Reference at ${measurement(time, 's')}. Changes show the current reading minus the reference.`;
+  }
+
   function renderPoint() {
     const time = playhead.valueAsNumber;
     const [axes, caption] = axesFor[view];
-    const visibleTraces = traces.filter(trace => visible.has(trace.variant));
+    const visibleTraces = getVisibleTraces();
     $('telemetry-axes').textContent = axes[0] === 'timeS' ? `${caption} · Click the plot to seek` : caption;
     $('telemetry-time').textContent = measurement(time, 's');
     playhead.setAttribute('aria-valuetext', measurement(time, 's'));
@@ -76,15 +91,24 @@ export function setupTelemetry(lookup, selected) {
     readout.replaceChildren();
     for (const trace of visibleTraces) {
       const current = telemetryAt(trace.samples, time);
+      const reference = telemetryAt(trace.samples, referenceTimeS);
       const row = readout.insertRow();
       const name = document.createElement('th');
       name.scope = 'row';
       name.textContent = trace.name;
       name.style.color = trace.color;
       row.append(name);
-      for (const [field, units] of [
-        ['distanceM', 'm'], ['altitudeM', 'm'], ['speedMps', 'm/s'], ['targetRangeM', 'm'],
-      ]) row.insertCell().textContent = measurement(current?.[field], units);
+      for (const [field, units] of readingFields) {
+        const cell = row.insertCell();
+        cell.textContent = measurement(current?.[field], units);
+        if (referenceTimeS != null) {
+          const change = readingChange(current?.[field], reference?.[field]);
+          const label = document.createElement('span');
+          label.className = 'telemetry-change';
+          label.textContent = change === undefined ? 'Change —' : `Change ${signedFormatter.format(change)} ${units}`;
+          cell.append(label);
+        }
+      }
     }
     const empty = $('telemetry-empty');
     const hasData = visibleTraces.some(trace => trace.samples.some(point => Number.isFinite(point[axes[1]])));
@@ -96,7 +120,7 @@ export function setupTelemetry(lookup, selected) {
       xToTime = null;
       return;
     }
-    xToTime = drawTelemetry(chart, visibleTraces, axes, time, telemetryAt, Number(playhead.max));
+    xToTime = drawTelemetry(chart, visibleTraces, axes, time, telemetryAt, Number(playhead.max), referenceTimeS);
   }
 
   function updateLegend() {
@@ -129,6 +153,7 @@ export function setupTelemetry(lookup, selected) {
 
   function renderScenario() {
     pause();
+    setReferenceTime(null);
     const scenario = (showingDemo ? demo : imported)[Number(controls.value)];
     const list = $('telemetry-conditions');
     list.replaceChildren();
@@ -197,6 +222,31 @@ export function setupTelemetry(lookup, selected) {
   }));
   controls.addEventListener('change', renderScenario);
   playButton.addEventListener('click', play);
+  $('telemetry-pin').addEventListener('click', () => {
+    pause();
+    setReferenceTime(playhead.valueAsNumber);
+    renderPoint();
+  });
+  clearReference.addEventListener('click', () => {
+    $('telemetry-pin').focus();
+    setReferenceTime(null);
+    renderPoint();
+  });
+  $('telemetry-export').addEventListener('click', () => {
+    pause();
+    const csv = telemetryReadoutCsv({
+      scenario: controls.selectedOptions[0].textContent,
+      source: showingDemo ? 'illustrative_game_demo' : 'imported_game_replay',
+      traces: getVisibleTraces(),
+      timeS: playhead.valueAsNumber,
+      referenceTimeS,
+    });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    link.download = 'war-thunder-flight-readings.csv';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  });
   playhead.addEventListener('input', () => {
     pause();
     renderPoint();
