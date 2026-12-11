@@ -246,6 +246,14 @@ tr.is-selected td, tr.best td { background: #223328; }
 .telemetry-views button:hover, .telemetry-legend button:hover { border-color: var(--border); color: var(--ink); }
 .telemetry-views button[aria-pressed=true] { border-color: #3a6045; background: #243a2b; color: var(--green); }
 .telemetry-legend { gap: 3px; margin-top: 6px; }
+.telemetry-trace-picker { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.telemetry-trace-picker summary { cursor: pointer; min-height: 34px; padding-block: 7px; font-size: 13px; }
+#telemetry-trace-count { margin-inline-start: 5px; color: var(--muted); font: 12px var(--mono); }
+.telemetry-trace-picker fieldset { margin: 0; padding: 4px 0; border: 0; }
+.telemetry-trace-picker legend { color: var(--muted); font-size: 12px; }
+#telemetry-trace-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); max-height: 180px; overflow-y: auto; gap: 3px 8px; }
+#telemetry-trace-options label { display: flex; align-items: center; gap: 6px; padding-block: 6px; font-size: 13px; overflow-wrap: anywhere; }
+#telemetry-trace-options input { accent-color: var(--green); }
 .telemetry-legend button { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
 .telemetry-legend button::before { content: ''; width: 14px; height: 3px; background: var(--trace-color); border-radius: 2px; }
 .telemetry-legend button[aria-pressed=true] { color: var(--ink); }

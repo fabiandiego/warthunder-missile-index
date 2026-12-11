@@ -149,6 +149,7 @@
           <div class="telemetry-actions">
             <label class="button secondary file-button">Import replay JSON<input id="telemetry-file" type="file" accept=".json,application/json"></label>
             <button type="button" id="telemetry-demo" class="button secondary" hidden>Show demo</button>
+            <button type="button" id="telemetry-forget" class="text-button" hidden>Forget saved replay</button>
             <a class="text-button" href="./data/telemetry-template.json" download>JSON template</a>
           </div>
         </div>
@@ -166,6 +167,13 @@
               <button type="button" aria-pressed="false" data-telemetry-view="speed">Speed</button>
               <button type="button" aria-pressed="false" data-telemetry-view="range">Target range</button>
             </div>
+            <details class="telemetry-trace-picker" id="telemetry-trace-picker" hidden>
+              <summary>Choose traces <span id="telemetry-trace-count"></span></summary>
+              <fieldset>
+                <legend>Choose up to 3 traces in this scenario</legend>
+                <div id="telemetry-trace-options"></div>
+              </fieldset>
+            </details>
             <div class="telemetry-legend" id="telemetry-legend" role="group" aria-label="Visible traces"></div>
             <div class="telemetry-scrubber">
               <button type="button" class="button secondary" id="telemetry-play">Play</button>

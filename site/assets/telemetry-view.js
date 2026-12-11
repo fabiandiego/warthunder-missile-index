@@ -37,6 +37,9 @@ const $ = id => document.getElementById(id);
 const formatter = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
 const signedFormatter = new Intl.NumberFormat('en', { maximumFractionDigits: 2, signDisplay: 'exceptZero' });
 const measurement = (value, units) => value === undefined ? '—' : `${formatter.format(value)} ${units}`;
+const replayKey = 'missile-index-replay-v1';
+const replaySelectionKey = 'missile-index-replay-selection-v1';
+const traceLimit = 3;
 
 export function setupTelemetry(lookup, selected) {
   const panel = $('telemetry-panel');
@@ -45,6 +48,9 @@ export function setupTelemetry(lookup, selected) {
   const playhead = $('telemetry-playhead');
   const status = $('telemetry-status');
   const switchDataset = $('telemetry-demo');
+  const forgetReplay = $('telemetry-forget');
+  const tracePicker = $('telemetry-trace-picker');
+  const traceOptions = $('telemetry-trace-options');
   const playButton = $('telemetry-play');
   const legend = $('telemetry-legend');
   const graphButtons = panel.querySelectorAll('[data-telemetry-view]');
@@ -52,7 +58,11 @@ export function setupTelemetry(lookup, selected) {
   const clearReference = $('telemetry-clear-pin');
   const colors = [...seriesColors, '#f2c079'];
   const visible = new Set();
+  const scenarioSelections = new Map();
   let imported = [];
+  let savedReplayId = null;
+  let importedScenario = 0;
+  let storageNotice = '';
   let showingDemo = true;
   let traces = [];
   let selectedIds = '';
@@ -62,6 +72,36 @@ export function setupTelemetry(lookup, selected) {
   let referenceTimeS = null;
 
   $('telemetry-condition-details').open = window.matchMedia('(min-width: 760px)').matches;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(replayKey));
+    if (saved && typeof saved.id === 'string') {
+      imported = readTelemetry(saved.replay, lookup);
+      savedReplayId = saved.id;
+      showingDemo = false;
+    }
+  } catch {
+    storageNotice = 'The saved replay could not be opened. Import a valid replay JSON file to replace it.';
+  }
+  if (savedReplayId) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(replaySelectionKey));
+      if (saved?.id === savedReplayId && Number.isInteger(saved.scenario) && imported[saved.scenario] && Array.isArray(saved.traces)) {
+        importedScenario = saved.scenario;
+        scenarioSelections.set(importedScenario, new Set(saved.traces));
+      }
+    } catch { /* The replay remains usable with its default selection. */ }
+  }
+
+  function rememberSelection() {
+    if (!savedReplayId || showingDemo) return;
+    try {
+      const traces = [...scenarioSelections.get(importedScenario)];
+      localStorage.setItem(replaySelectionKey, JSON.stringify({ id: savedReplayId, scenario: importedScenario, traces }));
+    } catch {
+      storageNotice = 'The replay is saved. The current trace selection could not be saved.';
+    }
+  }
 
   function pause() {
     if (frame) cancelAnimationFrame(frame);
@@ -151,10 +191,61 @@ export function setupTelemetry(lookup, selected) {
     updateLegend();
   }
 
-  function renderScenario() {
+  function renderTraces(scenario, included, reset) {
     pause();
-    setReferenceTime(null);
+    const previousPosition = playhead.valueAsNumber;
+    const previousIds = new Set(traces.map(trace => trace.variant));
+    traces = included.map((trace, index) => ({
+      ...trace, color: colors[index], name: lookup.get(trace.variant)?.name ?? trace.variant,
+    }));
+    const active = traces.filter(trace => reset || visible.has(trace.variant) || !previousIds.has(trace.variant));
+    visible.clear();
+    for (const trace of active.length ? active : traces.slice(0, 1)) visible.add(trace.variant);
+    makeLegend();
+    const traceCount = `${traces.length} of ${scenario.traces.length} ${scenario.traces.length === 1 ? 'trace' : 'traces'}`;
+    const source = showingDemo ? 'Illustrative game demo · Synthetic traces' : `Recorded game telemetry · Showing ${traceCount}`;
+    const storage = storageNotice || (savedReplayId && !showingDemo ? 'Replay saved in this browser.' : '');
+    status.textContent = [source, storage].filter(Boolean).join(' · ');
+    const start = Math.min(...traces.map(trace => trace.samples[0].timeS));
+    const end = Math.max(...traces.map(trace => trace.samples.at(-1).timeS));
+    playhead.min = start;
+    playhead.max = end;
+    playhead.value = reset ? start : Math.min(end, Math.max(start, previousPosition));
+    if (reset || (referenceTimeS != null && (referenceTimeS < start || referenceTimeS > end))) setReferenceTime(null);
+    renderPoint();
+  }
+
+  function renderTracePicker(scenario, choices) {
+    tracePicker.hidden = showingDemo || scenario.traces.length < 2;
+    traceOptions.replaceChildren();
+    if (tracePicker.hidden) return;
+    const updateControls = () => {
+      $('telemetry-trace-count').textContent = `${choices.size} of ${scenario.traces.length}`;
+      for (const checkbox of traceOptions.querySelectorAll('input')) {
+        checkbox.disabled = checkbox.checked ? choices.size === 1 : choices.size >= traceLimit;
+      }
+    };
+    for (const trace of scenario.traces) {
+      const label = document.createElement('label');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = choices.has(trace.variant);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) choices.add(trace.variant);
+        else choices.delete(trace.variant);
+        updateControls();
+        rememberSelection();
+        renderTraces(scenario, scenario.traces.filter(item => choices.has(item.variant)), false);
+      });
+      label.append(checkbox, lookup.get(trace.variant)?.name ?? trace.variant);
+      traceOptions.append(label);
+    }
+    updateControls();
+  }
+
+  function renderScenario() {
     const scenario = (showingDemo ? demo : imported)[Number(controls.value)];
+    if (!showingDemo) importedScenario = Number(controls.value);
     const list = $('telemetry-conditions');
     list.replaceChildren();
     for (const [key, label, units] of conditionFields) {
@@ -164,29 +255,24 @@ export function setupTelemetry(lookup, selected) {
       value.textContent = measurement(scenario.conditions[key], units);
       list.append(term, value);
     }
-    const matching = scenario.traces.filter(trace => selected.has(trace.variant));
-    const included = showingDemo || !matching.length ? scenario.traces.slice(0, 3) : matching;
-    traces = included.map((trace, index) => ({
-      ...trace, color: colors[index], name: lookup.get(trace.variant)?.name ?? trace.variant,
-    }));
-    visible.clear();
-    for (const trace of traces) visible.add(trace.variant);
-    makeLegend();
-    const traceCount = `${traces.length} of ${scenario.traces.length} ${scenario.traces.length === 1 ? 'trace' : 'traces'}`;
-    status.textContent = showingDemo
-      ? 'Illustrative game demo · Synthetic traces'
-      : `Recorded game telemetry · Showing ${traceCount}`;
-    playhead.min = Math.min(...traces.map(trace => trace.samples[0].timeS));
-    playhead.max = Math.max(...traces.map(trace => trace.samples.at(-1).timeS));
-    playhead.value = playhead.min;
-    renderPoint();
+    const preferred = scenarioSelections.get(importedScenario) ?? selected;
+    const matching = showingDemo ? [] : scenario.traces.filter(trace => preferred.has(trace.variant));
+    const included = (matching.length ? matching : scenario.traces).slice(0, traceLimit);
+    const choices = new Set(included.map(trace => trace.variant));
+    if (!showingDemo) scenarioSelections.set(importedScenario, choices);
+    rememberSelection();
+    renderTracePicker(scenario, choices);
+    renderTraces(scenario, included, true);
   }
 
   function renderDataset() {
     const scenarios = showingDemo ? demo : imported;
     controls.replaceChildren(...scenarios.map((scenario, index) => new Option(scenario.name, index)));
+    if (!showingDemo) controls.value = importedScenario;
     switchDataset.textContent = showingDemo ? 'Show imported traces' : 'Show demo';
     switchDataset.hidden = !imported.length;
+    forgetReplay.textContent = savedReplayId ? 'Forget saved replay' : 'Discard session replay';
+    forgetReplay.hidden = showingDemo || !imported.length;
     renderScenario();
   }
 
@@ -264,19 +350,54 @@ export function setupTelemetry(lookup, selected) {
     showingDemo = !showingDemo;
     renderDataset();
   });
+  forgetReplay.addEventListener('click', () => {
+    if (savedReplayId) {
+      try {
+        localStorage.removeItem(replaySelectionKey);
+        localStorage.removeItem(replayKey);
+      } catch {
+        status.textContent = 'This browser could not remove the local replay. Check its storage access and try again.';
+        return;
+      }
+    }
+    imported = [];
+    savedReplayId = null;
+    importedScenario = 0;
+    storageNotice = '';
+    scenarioSelections.clear();
+    showingDemo = true;
+    $('telemetry-file').focus();
+    renderDataset();
+  });
   $('telemetry-file').addEventListener('change', async event => {
     const input = event.target;
     const file = input.files[0];
     if (!file) return;
+    input.disabled = true;
+    forgetReplay.disabled = true;
     try {
       if (file.size > 5_000_000) throw new Error('Choose a JSON file smaller than 5 MB.');
       imported = readTelemetry(JSON.parse(await file.text()), lookup);
+      savedReplayId = null;
+      importedScenario = 0;
+      scenarioSelections.clear();
+      storageNotice = '';
+      try {
+        const id = crypto.randomUUID();
+        const replay = { version: 1, scenarios: imported };
+        localStorage.setItem(replayKey, JSON.stringify({ id, replay }));
+        savedReplayId = id;
+      } catch {
+        storageNotice = 'Replay available for this session. This browser could not save it.';
+      }
       showingDemo = false;
       renderDataset();
     } catch (error) {
       status.textContent = `Import failed. ${error.message}`;
     } finally {
       input.value = '';
+      input.disabled = false;
+      forgetReplay.disabled = false;
     }
   });
   new ResizeObserver(() => {
@@ -288,7 +409,9 @@ export function setupTelemetry(lookup, selected) {
       return;
     }
     const selection = [...selected].join(',');
-    if (!traces.length || (!showingDemo && selectedIds !== selection)) renderDataset();
+    const catalogChanged = !showingDemo && selectedIds !== selection;
+    if (catalogChanged) scenarioSelections.delete(importedScenario);
+    if (!traces.length || catalogChanged) renderDataset();
     else renderPoint();
     selectedIds = selection;
   };

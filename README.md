@@ -62,7 +62,7 @@ War Thunder is a trademark of Gaijin Entertainment.
 
 ## Replay flight graphs
 
-This dashboard is intended exclusively for the War Thunder video game and uses game catalog data and in-game replay observations for gameplay analysis. Open **Flight analysis** to see the fictional demo, or select up to three catalog variants and open **Compare**. Import recorded War Thunder telemetry with the JSON template. Imported traces stay in the current page session.
+This dashboard is intended exclusively for the War Thunder video game and uses game catalog data and in-game replay observations for gameplay analysis. Open **Flight analysis** to see the fictional demo, or select up to three catalog variants and open **Compare**. Import recorded War Thunder telemetry with the JSON template. **Choose traces** lets you select up to three variants directly from the imported scenario. The last valid replay, its active scenario, and its selected traces are saved in this browser when storage is available. Use **Forget saved replay** to clear the local copy.
 
 Each scenario contains the shared launcher and target altitude and speed, plus initial separation. Record all its traces under the same game conditions and patch. Use one trace per variant and enter its catalog ID. Each trace needs at least two samples with increasing elapsed time in seconds. Use metres for horizontal downrange distance and in-game altitude, and metres per second for speed. Include `targetRangeM` on samples where the game replay supplies that measurement. The scrubber interpolates between samples and displays a dash outside each trace's recorded time span.
 
