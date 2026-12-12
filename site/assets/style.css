@@ -245,6 +245,8 @@ tr.is-selected td, tr.best td { background: #223328; }
 .telemetry-views button, .telemetry-legend button { background: transparent; padding: 6px 9px; border: 1px solid transparent; border-radius: 5px; color: var(--muted); font-size: 13px; min-height: 38px; }
 .telemetry-views button:hover, .telemetry-legend button:hover { border-color: var(--border); color: var(--ink); }
 .telemetry-views button[aria-pressed=true] { border-color: #3a6045; background: #243a2b; color: var(--green); }
+#telemetry-difference-plot { margin: 6px 0 0; min-height: 34px; }
+#telemetry-difference-plot[aria-pressed=true] { border-color: #63866b; background: #243a2b; color: var(--green); }
 .telemetry-legend { gap: 3px; margin-top: 6px; }
 .telemetry-trace-picker { padding: 8px 0; border-bottom: 1px solid var(--border); }
 .telemetry-trace-picker summary { cursor: pointer; min-height: 34px; padding-block: 7px; font-size: 13px; }
