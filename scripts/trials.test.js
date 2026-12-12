@@ -207,3 +207,23 @@ test('aligns replay traces on common time without filling missing measurements',
   assert.equal(sharedReplayWindow([first, { samples: [point(9), point(10)] }]), null);
   assert.equal(sharedReplayWindow([first]), null);
 });
+
+test('exports same-time differences only when a comparison trace is selected', async () => {
+  const { telemetryReadoutCsv } = await import('../site/assets/telemetry.js');
+  const baseline = { variant: 'a', name: 'A', samples: [
+    { timeS: 0, distanceM: 0, altitudeM: 100, speedMps: 10 },
+    { timeS: 2, distanceM: 40, altitudeM: 100, speedMps: 20 },
+  ] };
+  const comparison = { variant: 'b', name: 'B', samples: [
+    { timeS: 0, distanceM: 0, altitudeM: 110, speedMps: 10, targetRangeM: 50 },
+    { timeS: 2, distanceM: 20, altitudeM: 115, speedMps: 20, targetRangeM: 35 },
+  ] };
+  const data = { source: 'imported_game_replay', scenario: 'Shared', traces: [baseline, comparison], timeS: 2 };
+  assert.ok(!telemetryReadoutCsv(data).includes('comparison_trace_id'));
+  const [header, a, b] = telemetryReadoutCsv({ ...data, comparisonTrace: baseline }).split('\r\n');
+  assert.match(header, /"comparison_trace_id","comparison_trace_name","vs_trace_downrange_m"/);
+  assert.ok(a.endsWith('"a","A",,,,'));
+  assert.ok(b.endsWith('"a","A",-20,15,0,'));
+  const late = telemetryReadoutCsv({ ...data, timeS: 3, comparisonTrace: baseline }).split('\r\n')[2];
+  assert.ok(late.endsWith('"a","A",,,,'));
+});

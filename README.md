@@ -74,4 +74,6 @@ Use the legend to isolate traces. The Play button and scrubber keep the cursor a
 
 **Set reference time** marks the cursor position and adds signed changes to the readout as you scrub. The CSV download includes the current and reference measurements, changes in SI units, and the game replay or demo label for each visible trace. Missing measurements appear as blank cells in the CSV.
 
+**Compare readings with** adds differences from a visible reference trace at the current replay time. The CSV includes that reference trace and the same-time differences when selected.
+
 References for the interface include [War Thunder's missile comparison development article](https://warthunder.com/en/news/10061-development-comparison-of-missile-parameters-improved-tracking-on-the-minimap-en), [WarThunder Plotter Plus](https://github.com/EvergardenRoxy/WarThunder-Plotter-Plus), and [WTRTI](https://github.com/MeSoftHorny/WTRTI).

@@ -205,6 +205,10 @@
               <button type="button" class="button secondary telemetry-icon-button" id="telemetry-export">Download readings CSV</button>
             </div>
             <p id="telemetry-reference" class="muted" role="status" hidden></p>
+            <label id="telemetry-compare-label" class="telemetry-compare-label" hidden>Compare readings with
+              <select id="telemetry-compare-trace"></select>
+            </label>
+            <p id="telemetry-compare-status" class="muted" role="status" hidden></p>
             <div class="telemetry-table" role="region" aria-label="Measurements at replay time" tabindex="0">
               <table><thead><tr><th scope="col">Trace</th><th scope="col">Downrange</th><th scope="col">Altitude</th><th scope="col">Speed</th><th scope="col">Target range</th></tr></thead><tbody id="telemetry-readout"></tbody></table>
             </div>
