@@ -32,6 +32,8 @@ export function setupTelemetry(lookup, selected) {
   const graphButtons = panel.querySelectorAll('[data-telemetry-view]');
   const referenceStatus = $('telemetry-reference');
   const clearReference = $('telemetry-clear-pin');
+  const comparisonMenu = $('telemetry-compare-trace');
+  const comparisonStatus = $('telemetry-compare-status');
   const sharedButton = $('telemetry-shared');
   const exampleLibrary = $('example-library');
   const exampleTechnology = $('example-technology');
@@ -125,6 +127,33 @@ export function setupTelemetry(lookup, selected) {
     return traces.filter(trace => visible.has(trace.variant));
   }
 
+  function getComparisonTrace(visibleTraces = getVisibleTraces()) {
+    return visibleTraces.find(trace => trace.variant === comparisonMenu.value);
+  }
+
+  function describeComparisonTrace() {
+    const baseline = getComparisonTrace();
+    comparisonStatus.hidden = !baseline;
+    comparisonStatus.textContent = baseline ? `“Vs trace” subtracts ${baseline.name} at the same replay time.` : '';
+  }
+
+  function refreshComparisonMenu(reset = false) {
+    const previous = comparisonMenu.value;
+    const eligible = getVisibleTraces();
+    $('telemetry-compare-label').hidden = eligible.length < 2;
+    comparisonMenu.replaceChildren(new Option('Off', ''), ...eligible.map(trace => new Option(trace.name, trace.variant)));
+    if (!reset && eligible.length >= 2 && eligible.some(trace => trace.variant === previous)) comparisonMenu.value = previous;
+    describeComparisonTrace();
+  }
+
+  function appendDifference(cell, prefix, value, baseline, units) {
+    const change = readingChange(value, baseline);
+    const label = document.createElement('span');
+    label.className = 'telemetry-change';
+    label.textContent = change === undefined ? `${prefix} —` : `${prefix} ${signedFormatter.format(change)} ${units}`;
+    cell.append(label);
+  }
+
   function syncReplayWindow(reset = false) {
     pause();
     const position = playhead.valueAsNumber;
@@ -190,6 +219,8 @@ export function setupTelemetry(lookup, selected) {
     const [axes, caption] = axesFor[view];
     const canSeek = axes[0] === 'timeS' && !playhead.disabled;
     const visibleTraces = getVisibleTraces();
+    const comparisonTrace = getComparisonTrace(visibleTraces);
+    const baseline = comparisonTrace ? telemetryAt(comparisonTrace.samples, time) : null;
     $('telemetry-axes').textContent = canSeek ? `${caption} · Click the plot to seek` : caption;
     $('telemetry-time').textContent = measurement(time, 's');
     playhead.setAttribute('aria-valuetext', measurement(time, 's'));
@@ -199,21 +230,24 @@ export function setupTelemetry(lookup, selected) {
       const current = telemetryAt(trace.samples, time);
       const reference = telemetryAt(trace.samples, referenceTimeS);
       const row = readout.insertRow();
+      const isBaseline = trace.variant === comparisonTrace?.variant;
+      row.classList.toggle('trace-baseline', isBaseline);
       const name = document.createElement('th');
       name.scope = 'row';
       name.textContent = trace.name;
       name.style.color = trace.color;
+      if (isBaseline) {
+        const label = document.createElement('span');
+        label.className = 'telemetry-change';
+        label.textContent = 'Reference trace';
+        name.append(label);
+      }
       row.append(name);
       for (const [field, units] of readingFields) {
         const cell = row.insertCell();
         cell.textContent = measurement(current?.[field], units);
-        if (referenceTimeS != null) {
-          const change = readingChange(current?.[field], reference?.[field]);
-          const label = document.createElement('span');
-          label.className = 'telemetry-change';
-          label.textContent = change === undefined ? 'Change —' : `Change ${signedFormatter.format(change)} ${units}`;
-          cell.append(label);
-        }
+        if (referenceTimeS != null) appendDifference(cell, 'Change', current?.[field], reference?.[field], units);
+        if (comparisonTrace && !isBaseline) appendDifference(cell, 'Vs trace', current?.[field], baseline?.[field], units);
       }
     }
     const empty = $('telemetry-empty');
@@ -253,6 +287,7 @@ export function setupTelemetry(lookup, selected) {
         if (visible.has(trace.variant)) visible.delete(trace.variant);
         else visible.add(trace.variant);
         updateLegend();
+        refreshComparisonMenu();
         syncReplayWindow();
         renderCoverage();
         renderPoint();
@@ -271,6 +306,7 @@ export function setupTelemetry(lookup, selected) {
     visible.clear();
     for (const trace of active.length ? active : traces.slice(0, 1)) visible.add(trace.variant);
     makeLegend();
+    refreshComparisonMenu(reset);
     syncReplayWindow(reset);
     renderCoverage();
     const traceCount = `${traces.length} of ${scenario.traces.length} ${scenario.traces.length === 1 ? 'trace' : 'traces'}`;
@@ -384,6 +420,10 @@ export function setupTelemetry(lookup, selected) {
   }));
   controls.addEventListener('change', renderScenario);
   playButton.addEventListener('click', play);
+  comparisonMenu.addEventListener('change', () => {
+    describeComparisonTrace();
+    renderPoint();
+  });
   sharedButton.addEventListener('click', () => {
     sharedTime = !sharedTime;
     syncReplayWindow();
@@ -408,6 +448,7 @@ export function setupTelemetry(lookup, selected) {
       traces: getVisibleTraces(),
       timeS: playhead.valueAsNumber,
       referenceTimeS,
+      comparisonTrace: getComparisonTrace(),
     });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));

@@ -274,6 +274,10 @@ tr.is-selected td, tr.best td { background: #223328; }
 .telemetry-readout-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 8px; }
 .telemetry-readout-actions button:last-child { margin-inline-start: auto; }
 #telemetry-reference { margin-bottom: 8px; }
+.telemetry-compare-label { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0; font-size: 13px; }
+.telemetry-compare-label select { min-width: 0; max-width: 100%; }
+#telemetry-compare-status { margin-bottom: 8px; }
+.telemetry-table .trace-baseline { background: #24352b; }
 .telemetry-table th, .telemetry-table td { min-width: 80px; white-space: nowrap; padding: 8px; text-align: left; }
 .telemetry-table td { font-variant-numeric: tabular-nums; }
 .telemetry-change { display: block; padding-top: 3px; color: var(--muted); font: 11px var(--mono); }

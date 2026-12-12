@@ -116,19 +116,25 @@ function csvCell(value) {
   return `"${literal.replaceAll('"', '""')}"`;
 }
 
-/** Export the visible traces at two replay times. Each column name identifies the SI unit. */
-export function telemetryReadoutCsv({ scenario, source, traces, timeS, referenceTimeS }) {
+/** Export visible replay measurements in SI units, with differences to either reference. */
+export function telemetryReadoutCsv({ scenario, source, traces, timeS, referenceTimeS, comparisonTrace }) {
   const rows = [[
     'source', 'scenario', 'variant_id', 'variant_name', 'cursor_s', 'reference_s',
     ...readingFields.flatMap(([, , header]) => [header, `reference_${header}`, `change_${header}`]),
   ]];
+  const baseline = comparisonTrace ? telemetryAt(comparisonTrace.samples, timeS) : null;
+  if (comparisonTrace) rows[0].push('comparison_trace_id', 'comparison_trace_name',
+    ...readingFields.map(([, , header]) => `vs_trace_${header}`));
   for (const trace of traces) {
     const current = telemetryAt(trace.samples, timeS);
     const reference = telemetryAt(trace.samples, referenceTimeS);
-    rows.push([
+    const row = [
       source, scenario, trace.variant, trace.name, timeS, referenceTimeS,
       ...readingFields.flatMap(([field]) => [current?.[field], reference?.[field], readingChange(current?.[field], reference?.[field])]),
-    ]);
+    ];
+    if (comparisonTrace) row.push(comparisonTrace.variant, comparisonTrace.name,
+      ...readingFields.map(([field]) => trace.variant === comparisonTrace.variant ? undefined : readingChange(current?.[field], baseline?.[field])));
+    rows.push(row);
   }
   return rows.map(row => row.map(csvCell).join(',')).join('\r\n') + '\r\n';
 }
