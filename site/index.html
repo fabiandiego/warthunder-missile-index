@@ -192,6 +192,10 @@
               <input id="telemetry-playhead" type="range" min="0" max="0" step="any">
               <output id="telemetry-time" for="telemetry-playhead"></output>
             </div>
+            <div class="telemetry-window" id="telemetry-window" hidden>
+              <button type="button" class="button secondary" id="telemetry-shared" aria-pressed="false" aria-describedby="telemetry-window-status">Shared time only</button>
+              <p class="muted" id="telemetry-window-status" role="status"></p>
+            </div>
             <p id="telemetry-axes" class="muted"></p>
             <canvas id="telemetry-chart" role="img" aria-labelledby="telemetry-axes"></canvas>
             <p id="telemetry-empty" class="muted" hidden></p>

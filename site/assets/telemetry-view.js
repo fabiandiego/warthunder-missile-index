@@ -1,6 +1,6 @@
 import { exampleTechnologies, gameExamples } from './examples.js';
 import { drawTelemetry, seriesColors } from './graphics.js';
-import { conditionFields, readTelemetry, readingChange, readingFields, telemetryAt, telemetryReadoutCsv } from './telemetry.js';
+import { conditionFields, readTelemetry, readingChange, readingFields, samplesInWindow, sharedReplayWindow, telemetryAt, telemetryReadoutCsv } from './telemetry.js';
 
 const axesFor = {
   trajectory: [['distanceM', 'altitudeM'], 'Downrange (m) · Altitude (m)'],
@@ -32,6 +32,7 @@ export function setupTelemetry(lookup, selected) {
   const graphButtons = panel.querySelectorAll('[data-telemetry-view]');
   const referenceStatus = $('telemetry-reference');
   const clearReference = $('telemetry-clear-pin');
+  const sharedButton = $('telemetry-shared');
   const exampleLibrary = $('example-library');
   const exampleTechnology = $('example-technology');
   const exampleList = $('example-list');
@@ -47,6 +48,8 @@ export function setupTelemetry(lookup, selected) {
   let storageNotice = '';
   let showingDemo = true;
   let traces = [];
+  let plotTraces = [];
+  let sharedTime = false;
   let selectedIds = '';
   let view = 'trajectory';
   let xToTime = null;
@@ -122,6 +125,31 @@ export function setupTelemetry(lookup, selected) {
     return traces.filter(trace => visible.has(trace.variant));
   }
 
+  function syncReplayWindow(reset = false) {
+    pause();
+    const position = playhead.valueAsNumber;
+    const visibleTraces = getVisibleTraces();
+    const common = sharedReplayWindow(visibleTraces);
+    if (!common) sharedTime = false;
+    $('telemetry-window').hidden = traces.length < 2;
+    sharedButton.disabled = !common;
+    sharedButton.setAttribute('aria-pressed', sharedTime);
+    $('telemetry-window-status').textContent = common
+      ? common.start === common.end ? `One shared instant at ${measurement(common.start, 's')}.`
+        : `Shared span ${measurement(common.start, 's')} – ${measurement(common.end, 's')}.`
+      : visibleTraces.length < 2 ? 'Show at least two traces to compare shared time.' : 'The visible traces have no shared recorded time.';
+
+    const start = sharedTime ? common.start : Math.min(...traces.map(trace => trace.samples[0].timeS));
+    const end = sharedTime ? common.end : Math.max(...traces.map(trace => trace.samples.at(-1).timeS));
+    playhead.min = start;
+    playhead.max = end;
+    playhead.value = reset ? start : Math.min(end, Math.max(start, position));
+    playhead.disabled = start === end;
+    playButton.disabled = start === end;
+    if (reset || (referenceTimeS != null && (referenceTimeS < start || referenceTimeS > end))) setReferenceTime(null);
+    plotTraces = sharedTime ? visibleTraces.map(trace => ({ ...trace, samples: samplesInWindow(trace.samples, common) })) : visibleTraces;
+  }
+
   function renderCoverage() {
     const coverage = $('telemetry-coverage');
     coverage.replaceChildren();
@@ -138,6 +166,7 @@ export function setupTelemetry(lookup, selected) {
         button.className = 'text-button';
         button.textContent = `${label} ${measurement(point.timeS, 's')}`;
         button.setAttribute('aria-label', `${trace.name} ${button.textContent}`);
+        button.disabled = point.timeS < Number(playhead.min) || point.timeS > Number(playhead.max);
         button.addEventListener('click', () => {
           pause();
           playhead.value = point.timeS;
@@ -159,8 +188,9 @@ export function setupTelemetry(lookup, selected) {
   function renderPoint() {
     const time = playhead.valueAsNumber;
     const [axes, caption] = axesFor[view];
+    const canSeek = axes[0] === 'timeS' && !playhead.disabled;
     const visibleTraces = getVisibleTraces();
-    $('telemetry-axes').textContent = axes[0] === 'timeS' ? `${caption} · Click the plot to seek` : caption;
+    $('telemetry-axes').textContent = canSeek ? `${caption} · Click the plot to seek` : caption;
     $('telemetry-time').textContent = measurement(time, 's');
     playhead.setAttribute('aria-valuetext', measurement(time, 's'));
     const readout = $('telemetry-readout');
@@ -187,16 +217,19 @@ export function setupTelemetry(lookup, selected) {
       }
     }
     const empty = $('telemetry-empty');
-    const hasData = visibleTraces.some(trace => trace.samples.some(point => Number.isFinite(point[axes[1]])));
+    const hasData = plotTraces.some(trace => trace.samples.some(point => Number.isFinite(point[axes[1]])));
     empty.hidden = hasData;
     chart.hidden = !hasData;
-    chart.classList.toggle('can-seek', hasData && axes[0] === 'timeS');
+    chart.classList.toggle('can-seek', hasData && canSeek);
     if (!hasData) {
       empty.textContent = 'The visible traces have no recorded target-range samples.';
       xToTime = null;
       return;
     }
-    xToTime = drawTelemetry(chart, visibleTraces, axes, time, telemetryAt, Number(playhead.max), referenceTimeS);
+    xToTime = drawTelemetry(chart, plotTraces, axes, time, telemetryAt, {
+      start: sharedTime ? Number(playhead.min) : 0,
+      end: Number(playhead.max),
+    }, referenceTimeS);
   }
 
   function updateLegend() {
@@ -220,6 +253,7 @@ export function setupTelemetry(lookup, selected) {
         if (visible.has(trace.variant)) visible.delete(trace.variant);
         else visible.add(trace.variant);
         updateLegend();
+        syncReplayWindow();
         renderCoverage();
         renderPoint();
       });
@@ -229,8 +263,6 @@ export function setupTelemetry(lookup, selected) {
   }
 
   function renderTraces(scenario, included, reset) {
-    pause();
-    const previousPosition = playhead.valueAsNumber;
     const previousIds = new Set(traces.map(trace => trace.variant));
     traces = included.map((trace, index) => ({
       ...trace, color: colors[index], name: lookup.get(trace.variant)?.name ?? trace.variant,
@@ -239,17 +271,12 @@ export function setupTelemetry(lookup, selected) {
     visible.clear();
     for (const trace of active.length ? active : traces.slice(0, 1)) visible.add(trace.variant);
     makeLegend();
+    syncReplayWindow(reset);
     renderCoverage();
     const traceCount = `${traces.length} of ${scenario.traces.length} ${scenario.traces.length === 1 ? 'trace' : 'traces'}`;
     const source = showingDemo ? `Illustrative game demo · Synthetic traces · Example ${demoScenario + 1} of ${demo.length}` : `Recorded game telemetry · Showing ${traceCount}`;
     const storage = storageNotice || (savedReplayId && !showingDemo ? 'Replay saved in this browser.' : '');
     status.textContent = [source, storage].filter(Boolean).join(' · ');
-    const start = Math.min(...traces.map(trace => trace.samples[0].timeS));
-    const end = Math.max(...traces.map(trace => trace.samples.at(-1).timeS));
-    playhead.min = start;
-    playhead.max = end;
-    playhead.value = reset ? start : Math.min(end, Math.max(start, previousPosition));
-    if (reset || (referenceTimeS != null && (referenceTimeS < start || referenceTimeS > end))) setReferenceTime(null);
     renderPoint();
   }
 
@@ -357,6 +384,12 @@ export function setupTelemetry(lookup, selected) {
   }));
   controls.addEventListener('change', renderScenario);
   playButton.addEventListener('click', play);
+  sharedButton.addEventListener('click', () => {
+    sharedTime = !sharedTime;
+    syncReplayWindow();
+    renderCoverage();
+    renderPoint();
+  });
   $('telemetry-pin').addEventListener('click', () => {
     pause();
     setReferenceTime(playhead.valueAsNumber);

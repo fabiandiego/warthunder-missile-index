@@ -218,7 +218,7 @@ export function drawSilhouette(canvas) {
 }
 
 /** Plot replay measurements on the selected pair of axes, with no flight model. */
-export function drawTelemetry(canvas, traces, axes, timeS, atTime, endTimeS, referenceTimeS) {
+export function drawTelemetry(canvas, traces, axes, timeS, atTime, timeWindow, referenceTimeS) {
   const target = surface(canvas);
   if (!target || !traces.length) return;
   const { ctx, width, height } = target;
@@ -242,8 +242,10 @@ export function drawTelemetry(canvas, traces, axes, timeS, atTime, endTimeS, ref
   const right = width - 18;
   const top = 14;
   const bottom = height - 23;
-  const maxX = xField === 'timeS' ? endTimeS : Math.max(x[1], 1);
-  const px = value => left + value / maxX * (right - left);
+  const minX = xField === 'timeS' ? timeWindow.start : 0;
+  const maxX = xField === 'timeS' ? timeWindow.end : Math.max(x[1], 1);
+  const spanX = maxX - minX;
+  const px = value => spanX === 0 ? (left + right) / 2 : left + (value - minX) / spanX * (right - left);
   const py = value => bottom - (value - y[0]) / (y[1] - y[0]) * (bottom - top);
   const label = value => Number(value.toPrecision(3)).toString();
   for (const fraction of [0, .25, .5, .75, 1]) {
@@ -255,7 +257,7 @@ export function drawTelemetry(canvas, traces, axes, timeS, atTime, endTimeS, ref
     ctx.textAlign = 'right';
     ctx.fillText(label(y[1] - fraction * (y[1] - y[0])), left - 5, vertical + 3);
     ctx.textAlign = 'center';
-    ctx.fillText(label(maxX * fraction), horizontal, bottom + 16);
+    if (spanX > 0 || fraction === .5) ctx.fillText(label(minX + spanX * fraction), horizontal, bottom + 16);
   }
   if (xField === 'timeS') {
     segment(ctx, px(timeS), top, px(timeS), bottom, '#91a393');
@@ -302,5 +304,5 @@ export function drawTelemetry(canvas, traces, axes, timeS, atTime, endTimeS, ref
       ctx.fill();
     }
   }
-  return xField === 'timeS' ? offset => (offset - left) / (right - left) * maxX : null;
+  return xField === 'timeS' && spanX > 0 ? offset => minX + (offset - left) / (right - left) * spanX : null;
 }
