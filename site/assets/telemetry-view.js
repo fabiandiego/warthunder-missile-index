@@ -1,3 +1,4 @@
+import { exampleTechnologies, gameExamples } from './examples.js';
 import { drawTelemetry, seriesColors } from './graphics.js';
 import { conditionFields, readTelemetry, readingChange, readingFields, telemetryAt, telemetryReadoutCsv } from './telemetry.js';
 
@@ -7,31 +8,6 @@ const axesFor = {
   speed: [['timeS', 'speedMps'], 'Time (s) · Speed (m/s)'],
   range: [['timeS', 'targetRangeM'], 'Time (s) · Target range (m)'],
 };
-
-const demo = [{
-  name: 'Illustrative replay',
-  conditions: {
-    launchAltitudeM: 120, launchSpeedMps: 35, targetAltitudeM: 160,
-    targetSpeedMps: 25, separationM: 560,
-  },
-  traces: [
-    { variant: 'Example A', samples: [
-      { timeS: 0, distanceM: 0, altitudeM: 120, speedMps: 35, targetRangeM: 560 },
-      { timeS: 2, distanceM: 90, altitudeM: 149, speedMps: 52, targetRangeM: 470 },
-      { timeS: 4, distanceM: 200, altitudeM: 202, speedMps: 66, targetRangeM: 380 },
-      { timeS: 6, distanceM: 340, altitudeM: 215, speedMps: 68, targetRangeM: 270 },
-      { timeS: 8, distanceM: 461, altitudeM: 185, speedMps: 58, targetRangeM: 200 },
-    ] },
-    { variant: 'Example B', samples: [
-      { timeS: 0, distanceM: 0, altitudeM: 120, speedMps: 35, targetRangeM: 560 },
-      { timeS: 2, distanceM: 101, altitudeM: 133, speedMps: 58, targetRangeM: 460 },
-      { timeS: 4, distanceM: 225, altitudeM: 152, speedMps: 65, targetRangeM: 355 },
-      { timeS: 6, distanceM: 345, altitudeM: 162, speedMps: 57, targetRangeM: 260 },
-      { timeS: 8, distanceM: 450, altitudeM: 163, speedMps: 50, targetRangeM: 200 },
-      { timeS: 10, distanceM: 540, altitudeM: 162, speedMps: 43, targetRangeM: 135 },
-    ] },
-  ],
-}];
 
 const $ = id => document.getElementById(id);
 const formatter = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
@@ -56,12 +32,18 @@ export function setupTelemetry(lookup, selected) {
   const graphButtons = panel.querySelectorAll('[data-telemetry-view]');
   const referenceStatus = $('telemetry-reference');
   const clearReference = $('telemetry-clear-pin');
+  const exampleLibrary = $('example-library');
+  const exampleTechnology = $('example-technology');
+  const exampleList = $('example-list');
+  const insight = $('example-insight');
+  const demo = gameExamples(lookup);
   const colors = [...seriesColors, '#f2c079'];
   const visible = new Set();
   const scenarioSelections = new Map();
   let imported = [];
   let savedReplayId = null;
   let importedScenario = 0;
+  let demoScenario = 0;
   let storageNotice = '';
   let showingDemo = true;
   let traces = [];
@@ -72,6 +54,32 @@ export function setupTelemetry(lookup, selected) {
   let referenceTimeS = null;
 
   $('telemetry-condition-details').open = window.matchMedia('(min-width: 760px)').matches;
+  exampleTechnology.replaceChildren(new Option('All technologies', ''), ...exampleTechnologies.map(tech => new Option(tech, tech)));
+
+  function renderExampleList() {
+    exampleList.replaceChildren();
+    for (const [index, scenario] of demo.entries()) {
+      if (exampleTechnology.value && exampleTechnology.value !== scenario.technology) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'example-case';
+      button.setAttribute('aria-pressed', index === demoScenario);
+      const title = document.createElement('strong');
+      title.textContent = scenario.name;
+      const variants = document.createElement('span');
+      variants.textContent = scenario.variants;
+      button.append(title, variants);
+      button.addEventListener('click', () => {
+        controls.value = index;
+        exampleLibrary.open = false;
+        controls.focus();
+        renderScenario();
+      });
+      exampleList.append(button);
+    }
+  }
+
+  exampleTechnology.addEventListener('change', renderExampleList);
 
   try {
     const saved = JSON.parse(localStorage.getItem(replayKey));
@@ -107,10 +115,38 @@ export function setupTelemetry(lookup, selected) {
     if (frame) cancelAnimationFrame(frame);
     frame = 0;
     playButton.textContent = 'Play';
+    playButton.classList.remove('is-playing');
   }
 
   function getVisibleTraces() {
     return traces.filter(trace => visible.has(trace.variant));
+  }
+
+  function renderCoverage() {
+    const coverage = $('telemetry-coverage');
+    coverage.replaceChildren();
+    for (const trace of getVisibleTraces()) {
+      const row = document.createElement('div');
+      const name = document.createElement('strong');
+      name.textContent = trace.name;
+      const count = document.createElement('span');
+      count.textContent = `${formatter.format(trace.samples.length)} samples`;
+      row.append(name, count);
+      for (const [label, point] of [['Start', trace.samples[0]], ['End', trace.samples.at(-1)]]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'text-button';
+        button.textContent = `${label} ${measurement(point.timeS, 's')}`;
+        button.setAttribute('aria-label', `${trace.name} ${button.textContent}`);
+        button.addEventListener('click', () => {
+          pause();
+          playhead.value = point.timeS;
+          renderPoint();
+        });
+        row.append(button);
+      }
+      coverage.append(row);
+    }
   }
 
   function setReferenceTime(time) {
@@ -184,6 +220,7 @@ export function setupTelemetry(lookup, selected) {
         if (visible.has(trace.variant)) visible.delete(trace.variant);
         else visible.add(trace.variant);
         updateLegend();
+        renderCoverage();
         renderPoint();
       });
       legend.append(button);
@@ -202,8 +239,9 @@ export function setupTelemetry(lookup, selected) {
     visible.clear();
     for (const trace of active.length ? active : traces.slice(0, 1)) visible.add(trace.variant);
     makeLegend();
+    renderCoverage();
     const traceCount = `${traces.length} of ${scenario.traces.length} ${scenario.traces.length === 1 ? 'trace' : 'traces'}`;
-    const source = showingDemo ? 'Illustrative game demo · Synthetic traces' : `Recorded game telemetry · Showing ${traceCount}`;
+    const source = showingDemo ? `Illustrative game demo · Synthetic traces · Example ${demoScenario + 1} of ${demo.length}` : `Recorded game telemetry · Showing ${traceCount}`;
     const storage = storageNotice || (savedReplayId && !showingDemo ? 'Replay saved in this browser.' : '');
     status.textContent = [source, storage].filter(Boolean).join(' · ');
     const start = Math.min(...traces.map(trace => trace.samples[0].timeS));
@@ -245,7 +283,12 @@ export function setupTelemetry(lookup, selected) {
 
   function renderScenario() {
     const scenario = (showingDemo ? demo : imported)[Number(controls.value)];
-    if (!showingDemo) importedScenario = Number(controls.value);
+    if (showingDemo) {
+      demoScenario = Number(controls.value);
+      renderExampleList();
+    } else importedScenario = Number(controls.value);
+    insight.hidden = !showingDemo;
+    insight.textContent = scenario.insight ?? '';
     const list = $('telemetry-conditions');
     list.replaceChildren();
     for (const [key, label, units] of conditionFields) {
@@ -263,12 +306,17 @@ export function setupTelemetry(lookup, selected) {
     rememberSelection();
     renderTracePicker(scenario, choices);
     renderTraces(scenario, included, true);
+    if (!chart.hidden && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      chart.getAnimations().forEach(animation => animation.cancel());
+      chart.animate([{ opacity: .58 }, { opacity: 1 }], { duration: 210, easing: 'ease-out' });
+    }
   }
 
   function renderDataset() {
     const scenarios = showingDemo ? demo : imported;
     controls.replaceChildren(...scenarios.map((scenario, index) => new Option(scenario.name, index)));
-    if (!showingDemo) controls.value = importedScenario;
+    controls.value = showingDemo ? demoScenario : importedScenario;
+    exampleLibrary.hidden = !showingDemo;
     switchDataset.textContent = showingDemo ? 'Show imported traces' : 'Show demo';
     switchDataset.hidden = !imported.length;
     forgetReplay.textContent = savedReplayId ? 'Forget saved replay' : 'Discard session replay';
@@ -287,6 +335,7 @@ export function setupTelemetry(lookup, selected) {
     let start;
     let last = -Infinity;
     playButton.textContent = 'Pause';
+    playButton.classList.add('is-playing');
     function advance(now) {
       start ??= now;
       const next = Math.min(end, initial + (now - start) / 1000);

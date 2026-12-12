@@ -170,3 +170,23 @@ test('exports a replay snapshot with signed changes and blank missing values', a
   const later = telemetryReadoutCsv({ ...options, timeS: 3, referenceTimeS: null }).split('\r\n')[1];
   assert.ok(later.endsWith(',3,,,,,,,,,,,,,'));
 });
+
+test('ships ten fictional game comparisons with catalog variants and documented guidance categories', async () => {
+  const { exampleTechnologies, gameExamples } = await import('../site/assets/examples.js');
+  const { readTelemetry } = await import('../site/assets/telemetry.js');
+  const catalog = JSON.parse(await readFile(new URL('../site/data/catalog.json', import.meta.url), 'utf8'));
+  const lookup = new Map(catalog.missiles.map(missile => [missile.id, missile]));
+  const cases = gameExamples(lookup);
+  assert.equal(cases.length, 10);
+  assert.equal(new Set(cases.map(item => item.name)).size, 10);
+  assert.equal(exampleTechnologies.length, 4);
+  assert.equal(readTelemetry({version: 1, scenarios: cases}, lookup).length, cases.length);
+  for (const example of cases) {
+    const variants = example.traces.map(trace => lookup.get(trace.variant));
+    assert.equal(new Set(variants.map(item => item.family)).size, 2);
+    const guidance = new Set(variants.map(item => item.guidance));
+    if (example.technology === 'Mixed guidance') assert.equal(guidance.size, 2);
+    else assert.deepEqual([...guidance], [example.technology]);
+    assert.ok(example.insight);
+  }
+});
