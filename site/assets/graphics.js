@@ -218,7 +218,7 @@ export function drawSilhouette(canvas) {
 }
 
 /** Plot replay measurements on the selected pair of axes, with no flight model. */
-export function drawTelemetry(canvas, traces, axes, timeS, atTime, timeWindow, referenceTimeS) {
+export function drawTelemetry(canvas, traces, axes, timeS, atTime, timeWindow, referenceTimeS, differencePlot = false) {
   const target = surface(canvas);
   if (!target || !traces.length) return;
   const { ctx, width, height } = target;
@@ -234,9 +234,13 @@ export function drawTelemetry(canvas, traces, axes, timeS, atTime, timeWindow, r
       }
     }
   }
+  if (differencePlot) {
+    y[0] = Math.min(0, y[0]);
+    y[1] = Math.max(0, y[1]);
+  }
   const padding = Math.max((y[1] - y[0]) * .08, 1);
   y[0] -= padding;
-  if (yField !== 'altitudeM') y[0] = Math.max(0, y[0]);
+  if (!differencePlot && yField !== 'altitudeM') y[0] = Math.max(0, y[0]);
   y[1] += padding;
   const left = 48;
   const right = width - 18;
@@ -259,6 +263,7 @@ export function drawTelemetry(canvas, traces, axes, timeS, atTime, timeWindow, r
     ctx.textAlign = 'center';
     if (spanX > 0 || fraction === .5) ctx.fillText(label(minX + spanX * fraction), horizontal, bottom + 16);
   }
+  if (differencePlot) segment(ctx, left, py(0), right, py(0), '#849b89');
   if (xField === 'timeS') {
     segment(ctx, px(timeS), top, px(timeS), bottom, '#91a393');
     if (referenceTimeS != null) {

@@ -101,6 +101,28 @@ export function samplesInWindow(samples, { start, end }) {
   return [first, ...samples.filter(point => point.timeS > start && point.timeS < end), last];
 }
 
+/** Subtract a reference game trace at each shared sample time, in SI units. */
+export function replayDifferenceSamples(trace, reference) {
+  const shared = sharedReplayWindow([trace, reference]);
+  if (!shared) return [];
+  const times = new Set([shared.start, shared.end]);
+  for (const { samples } of [trace, reference]) {
+    for (const { timeS } of samples) {
+      if (timeS > shared.start && timeS < shared.end) times.add(timeS);
+    }
+  }
+  return [...times].sort((a, b) => a - b).map(timeS => {
+    const current = telemetryAt(trace.samples, timeS);
+    const baseline = telemetryAt(reference.samples, timeS);
+    const point = { timeS };
+    for (const [field] of readingFields) {
+      const difference = readingChange(current[field], baseline[field]);
+      if (difference !== undefined) point[field] = difference;
+    }
+    return point;
+  });
+}
+
 /** Subtract two replay readings in the same SI units, preserving gaps in either reading. */
 export function readingChange(value, reference) {
   if (!finite(value) || !finite(reference)) return undefined;

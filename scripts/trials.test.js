@@ -227,3 +227,26 @@ test('exports same-time differences only when a comparison trace is selected', a
   const late = telemetryReadoutCsv({ ...data, timeS: 3, comparisonTrace: baseline }).split('\r\n')[2];
   assert.ok(late.endsWith('"a","A",,,,'));
 });
+
+test('difference curves use irregular replay timestamps and preserve signs and gaps', async () => {
+  const { replayDifferenceSamples, telemetryAt } = await import('../site/assets/telemetry.js');
+  const reference = { samples: [
+    { timeS: 0, speedMps: 10, targetRangeM: 50 },
+    { timeS: 4, speedMps: 30 },
+  ] };
+  const tracked = { samples: [
+    { timeS: 1, speedMps: 20, targetRangeM: 45 },
+    { timeS: 3, speedMps: 20, targetRangeM: 35 },
+    { timeS: 5, speedMps: 15, targetRangeM: 25 },
+  ] };
+  const differences = replayDifferenceSamples(tracked, reference);
+  assert.deepEqual(differences, [
+    { timeS: 1, speedMps: 5 },
+    { timeS: 3, speedMps: -5 },
+    { timeS: 4, speedMps: -12.5 },
+  ]);
+  assert.equal(telemetryAt(differences, 2).speedMps, 0);
+  assert.equal(telemetryAt(differences, 4.5), null);
+  const disjoint = { samples: [{ timeS: 6, speedMps: 10 }, { timeS: 7, speedMps: 15 }] };
+  assert.deepEqual(replayDifferenceSamples(disjoint, reference), []);
+});

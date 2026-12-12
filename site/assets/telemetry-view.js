@@ -1,12 +1,13 @@
 import { exampleTechnologies, gameExamples } from './examples.js';
 import { drawTelemetry, seriesColors } from './graphics.js';
-import { conditionFields, readTelemetry, readingChange, readingFields, samplesInWindow, sharedReplayWindow, telemetryAt, telemetryReadoutCsv } from './telemetry.js';
+import { conditionFields, readTelemetry, readingChange, readingFields, replayDifferenceSamples, samplesInWindow, sharedReplayWindow, telemetryAt, telemetryReadoutCsv } from './telemetry.js';
 
 const axesFor = {
   trajectory: [['distanceM', 'altitudeM'], 'Downrange (m) · Altitude (m)'],
-  distance: [['timeS', 'distanceM'], 'Time (s) · Downrange (m)'],
-  speed: [['timeS', 'speedMps'], 'Time (s) · Speed (m/s)'],
-  range: [['timeS', 'targetRangeM'], 'Time (s) · Target range (m)'],
+  distance: [['timeS', 'distanceM'], 'Time (s) · Downrange (m)', 'Downrange difference (m)'],
+  altitude: [['timeS', 'altitudeM'], 'Time (s) · Altitude (m)', 'Altitude difference (m)'],
+  speed: [['timeS', 'speedMps'], 'Time (s) · Speed (m/s)', 'Speed difference (m/s)'],
+  range: [['timeS', 'targetRangeM'], 'Time (s) · Target range (m)', 'Target-range difference (m)'],
 };
 
 const $ = id => document.getElementById(id);
@@ -34,6 +35,7 @@ export function setupTelemetry(lookup, selected) {
   const clearReference = $('telemetry-clear-pin');
   const comparisonMenu = $('telemetry-compare-trace');
   const comparisonStatus = $('telemetry-compare-status');
+  const differenceButton = $('telemetry-difference-plot');
   const sharedButton = $('telemetry-shared');
   const exampleLibrary = $('example-library');
   const exampleTechnology = $('example-technology');
@@ -51,6 +53,8 @@ export function setupTelemetry(lookup, selected) {
   let showingDemo = true;
   let traces = [];
   let plotTraces = [];
+  let differenceTraces = [];
+  let differencePlot = false;
   let sharedTime = false;
   let selectedIds = '';
   let view = 'trajectory';
@@ -133,8 +137,31 @@ export function setupTelemetry(lookup, selected) {
 
   function describeComparisonTrace() {
     const baseline = getComparisonTrace();
+    differenceButton.hidden = !baseline;
+    if (!baseline) setDifferencePlot(false);
     comparisonStatus.hidden = !baseline;
     comparisonStatus.textContent = baseline ? `“Vs trace” subtracts ${baseline.name} at the same replay time.` : '';
+  }
+
+  function setDifferencePlot(enabled) {
+    differencePlot = enabled;
+    differenceButton.setAttribute('aria-pressed', differencePlot);
+  }
+
+  function updateDifferenceTraces() {
+    const baseline = plotTraces.find(trace => trace.variant === comparisonMenu.value);
+    differenceTraces = [];
+    if (!differencePlot || !baseline) return;
+    for (const trace of plotTraces) {
+      if (trace.variant === baseline.variant) continue;
+      const samples = replayDifferenceSamples(trace, baseline);
+      if (samples.length) differenceTraces.push({ ...trace, samples });
+    }
+  }
+
+  function setGraphView(value) {
+    view = value;
+    for (const control of graphButtons) control.setAttribute('aria-pressed', control.dataset.telemetryView === view);
   }
 
   function refreshComparisonMenu(reset = false) {
@@ -177,6 +204,7 @@ export function setupTelemetry(lookup, selected) {
     playButton.disabled = start === end;
     if (reset || (referenceTimeS != null && (referenceTimeS < start || referenceTimeS > end))) setReferenceTime(null);
     plotTraces = sharedTime ? visibleTraces.map(trace => ({ ...trace, samples: samplesInWindow(trace.samples, common) })) : visibleTraces;
+    updateDifferenceTraces();
   }
 
   function renderCoverage() {
@@ -216,12 +244,13 @@ export function setupTelemetry(lookup, selected) {
 
   function renderPoint() {
     const time = playhead.valueAsNumber;
-    const [axes, caption] = axesFor[view];
+    const [axes, caption, differenceCaption] = axesFor[view];
     const canSeek = axes[0] === 'timeS' && !playhead.disabled;
     const visibleTraces = getVisibleTraces();
     const comparisonTrace = getComparisonTrace(visibleTraces);
     const baseline = comparisonTrace ? telemetryAt(comparisonTrace.samples, time) : null;
-    $('telemetry-axes').textContent = canSeek ? `${caption} · Click the plot to seek` : caption;
+    const title = differencePlot ? `Time (s) · ${differenceCaption} vs ${comparisonTrace.name}` : caption;
+    $('telemetry-axes').textContent = canSeek ? `${title} · Click the plot to seek` : title;
     $('telemetry-time').textContent = measurement(time, 's');
     playhead.setAttribute('aria-valuetext', measurement(time, 's'));
     const readout = $('telemetry-readout');
@@ -251,19 +280,20 @@ export function setupTelemetry(lookup, selected) {
       }
     }
     const empty = $('telemetry-empty');
-    const hasData = plotTraces.some(trace => trace.samples.some(point => Number.isFinite(point[axes[1]])));
+    const graphTraces = differencePlot ? differenceTraces : plotTraces;
+    const hasData = graphTraces.some(trace => trace.samples.some(point => Number.isFinite(point[axes[1]])));
     empty.hidden = hasData;
     chart.hidden = !hasData;
     chart.classList.toggle('can-seek', hasData && canSeek);
     if (!hasData) {
-      empty.textContent = 'The visible traces have no recorded target-range samples.';
+      empty.textContent = differencePlot ? 'No shared measurements for this metric and reference trace.' : 'The visible traces have no recorded target-range samples.';
       xToTime = null;
       return;
     }
-    xToTime = drawTelemetry(chart, plotTraces, axes, time, telemetryAt, {
+    xToTime = drawTelemetry(chart, graphTraces, axes, time, telemetryAt, {
       start: sharedTime ? Number(playhead.min) : 0,
       end: Number(playhead.max),
-    }, referenceTimeS);
+    }, referenceTimeS, differencePlot);
   }
 
   function updateLegend() {
@@ -414,14 +444,21 @@ export function setupTelemetry(lookup, selected) {
   }
 
   graphButtons.forEach(button => button.addEventListener('click', () => {
-    view = button.dataset.telemetryView;
-    for (const control of graphButtons) control.setAttribute('aria-pressed', control === button);
+    setGraphView(button.dataset.telemetryView);
+    if (view === 'trajectory') setDifferencePlot(false);
     renderPoint();
   }));
   controls.addEventListener('change', renderScenario);
   playButton.addEventListener('click', play);
   comparisonMenu.addEventListener('change', () => {
     describeComparisonTrace();
+    updateDifferenceTraces();
+    renderPoint();
+  });
+  differenceButton.addEventListener('click', () => {
+    setDifferencePlot(!differencePlot);
+    if (differencePlot && view === 'trajectory') setGraphView('speed');
+    updateDifferenceTraces();
     renderPoint();
   });
   sharedButton.addEventListener('click', () => {

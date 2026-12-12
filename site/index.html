@@ -174,9 +174,11 @@
             <div class="telemetry-views" role="group" aria-label="Graph view">
               <button type="button" aria-pressed="true" data-telemetry-view="trajectory">Trajectory</button>
               <button type="button" aria-pressed="false" data-telemetry-view="distance">Downrange</button>
+              <button type="button" aria-pressed="false" data-telemetry-view="altitude">Altitude</button>
               <button type="button" aria-pressed="false" data-telemetry-view="speed">Speed</button>
               <button type="button" aria-pressed="false" data-telemetry-view="range">Target range</button>
             </div>
+            <button type="button" class="button secondary" id="telemetry-difference-plot" aria-pressed="false" hidden>Plot differences</button>
             <details class="telemetry-trace-picker" id="telemetry-trace-picker" hidden>
               <summary>Choose traces <span id="telemetry-trace-count"></span></summary>
               <fieldset>

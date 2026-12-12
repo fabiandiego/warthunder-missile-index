@@ -76,4 +76,6 @@ Use the legend to isolate traces. The Play button and scrubber keep the cursor a
 
 **Compare readings with** adds differences from a visible reference trace at the current replay time. The CSV includes that reference trace and the same-time differences when selected.
 
+**Plot differences** graphs the same-time differences for speed, altitude, downrange distance, or target range against a zero line. Curves cover the overlap of each trace and the reference. Missing replay measurements leave gaps.
+
 References for the interface include [War Thunder's missile comparison development article](https://warthunder.com/en/news/10061-development-comparison-of-missile-parameters-improved-tracking-on-the-minimap-en), [WarThunder Plotter Plus](https://github.com/EvergardenRoxy/WarThunder-Plotter-Plus), and [WTRTI](https://github.com/MeSoftHorny/WTRTI).
