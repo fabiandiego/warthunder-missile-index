@@ -190,3 +190,20 @@ test('ships ten fictional game comparisons with catalog variants and documented 
     assert.ok(example.insight);
   }
 });
+
+test('aligns replay traces on common time without filling missing measurements', async () => {
+  const { samplesInWindow, sharedReplayWindow } = await import('../site/assets/telemetry.js');
+  const point = (timeS, range) => ({ timeS, distanceM: timeS * 5, altitudeM: 0, speedMps: 5, targetRangeM: range });
+  const first = { samples: [point(0, 40), point(2), point(4, 20), point(8, 0)] };
+  const partial = { samples: [point(3, 25), point(6, 12)] };
+  const window = sharedReplayWindow([first, partial]);
+  assert.deepEqual(window, { start: 3, end: 6 });
+  const samples = samplesInWindow(first.samples, window);
+  assert.deepEqual(samples.map(point => point.timeS), [3, 4, 6]);
+  assert.equal(samples[0].targetRangeM, undefined);
+  assert.equal(samples.at(-1).targetRangeM, 10);
+  assert.deepEqual(samplesInWindow(first.samples, { start: 4, end: 4 }), [first.samples[2]]);
+  assert.deepEqual(sharedReplayWindow([first, { samples: [point(8), point(10)] }]), { start: 8, end: 8 });
+  assert.equal(sharedReplayWindow([first, { samples: [point(9), point(10)] }]), null);
+  assert.equal(sharedReplayWindow([first]), null);
+});

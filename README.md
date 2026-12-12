@@ -70,6 +70,8 @@ Each scenario contains the shared launcher and target altitude and speed, plus i
 
 Use the legend to isolate traces. The Play button and scrubber keep the cursor and readout synchronized. You can also seek by clicking a time-based graph. The target range view shows gaps when a replay omits that measurement.
 
+**Shared time only** restricts the graph and playback to the replay time covered by every visible trace. If there is a single shared instant, the readout stays at that instant. Optional measurements still show gaps wherever the source omits them.
+
 **Set reference time** marks the cursor position and adds signed changes to the readout as you scrub. The CSV download includes the current and reference measurements, changes in SI units, and the game replay or demo label for each visible trace. Missing measurements appear as blank cells in the CSV.
 
 References for the interface include [War Thunder's missile comparison development article](https://warthunder.com/en/news/10061-development-comparison-of-missile-parameters-improved-tracking-on-the-minimap-en), [WarThunder Plotter Plus](https://github.com/EvergardenRoxy/WarThunder-Plotter-Plus), and [WTRTI](https://github.com/MeSoftHorny/WTRTI).

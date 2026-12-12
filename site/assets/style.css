@@ -265,6 +265,9 @@ tr.is-selected td, tr.best td { background: #223328; }
 #telemetry-empty { padding-block: 30px; }
 .telemetry-scrubber { display: grid; grid-template-columns: auto auto minmax(35px, 1fr) minmax(6ch, auto); align-items: center; gap: 9px; margin: 4px 0 10px; }
 .telemetry-scrubber label { font-size: 12px; color: var(--muted); }
+.telemetry-window { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; }
+#telemetry-shared { min-height: 34px; }
+#telemetry-shared[aria-pressed=true] { border-color: #63866b; background: #243a2b; color: var(--green); }
 #telemetry-time { color: var(--green); font: 13px var(--mono); font-variant-numeric: tabular-nums; justify-self: end; }
 #telemetry-playhead { min-width: 0; width: 100%; accent-color: var(--green); }
 .telemetry-table { overflow-x: auto; }

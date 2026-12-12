@@ -84,6 +84,23 @@ export function telemetryAt(samples, timeS) {
   return point;
 }
 
+/** Find the interval in seconds where every visible trace has replay coverage. */
+export function sharedReplayWindow(traces) {
+  if (traces.length < 2) return null;
+  const start = Math.max(...traces.map(trace => trace.samples[0].timeS));
+  const end = Math.min(...traces.map(trace => trace.samples.at(-1).timeS));
+  return start <= end ? { start, end } : null;
+}
+
+/** Keep SI replay samples within a time window in seconds, interpolating its recorded boundaries. */
+export function samplesInWindow(samples, { start, end }) {
+  const first = telemetryAt(samples, start);
+  const last = telemetryAt(samples, end);
+  if (!first || !last) return [];
+  if (start === end) return [first];
+  return [first, ...samples.filter(point => point.timeS > start && point.timeS < end), last];
+}
+
 /** Subtract two replay readings in the same SI units, preserving gaps in either reading. */
 export function readingChange(value, reference) {
   if (!finite(value) || !finite(reference)) return undefined;
